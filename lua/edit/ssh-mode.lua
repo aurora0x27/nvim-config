@@ -9,32 +9,38 @@ local M = {}
 
 local LOG_TITLE = 'SSH Mode'
 local log = require 'utils.logger'.new(LOG_TITLE)
+local osc52 = require 'vim.ui.clipboard.osc52'
 
 local on = false
 local old_clipboard = vim.g.clipboard
 local auto_enable = true
 
-local switch_mode = function()
+local CLIPBOARD_OSC52 = {
+  name = 'OSC 52',
+  copy = {
+    ['+'] = osc52.copy '+',
+    ['*'] = osc52.copy '*',
+  },
+  paste = {
+    ['+'] = osc52.paste '+',
+    ['*'] = osc52.paste '*',
+  },
+  cache_enabled = false,
+}
+
+local function switch_mode()
   if on then
     vim.g.clipboard = old_clipboard
     on = false
     log.info 'Clipboard ssh mode OFF'
   else
-    vim.g.clipboard = {
-      name = 'OSC 52',
-      copy = {
-        ['+'] = require 'vim.ui.clipboard.osc52'.copy '+',
-        ['*'] = require 'vim.ui.clipboard.osc52'.copy '*',
-      },
-      paste = {
-        ['+'] = require 'vim.ui.clipboard.osc52'.paste '+',
-        ['*'] = require 'vim.ui.clipboard.osc52'.paste '*',
-      },
-      cache_enabled = false,
-    }
+    old_clipboard = vim.g.clipboard
+    vim.g.clipboard = CLIPBOARD_OSC52
     on = true
-    log.info('Clipboard ssh mode ON')
+    log.info 'Clipboard ssh mode ON'
   end
+  vim.g.loaded_clipboard_provider = nil
+  vim.cmd [[ runtime autoload/provider/clipboard.vim ]]
 end
 
 local _initialized = false
@@ -44,6 +50,7 @@ M.setup = function()
     log.error 'Should not initialize module twice'
     return
   end
+
   vim.api.nvim_create_user_command('ClipboardSshModeSwitch', function()
     switch_mode()
   end, { desc = 'Enable or disable Clipboard Ssh Mode' })
