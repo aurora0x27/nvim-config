@@ -15,5 +15,7 @@ vim.bo.expandtab = true
 vim.bo.shiftwidth = 2
 vim.bo.softtabstop = 2
 
-vim.b.undo_ftplugin = (vim.b.undo_ftplugin or '')
+vim.b.undo_ftplugin = (
+  vim.b.undo_ftplugin and (vim.b.undo_ftplugin .. '|') or ''
+)
   .. 'setlocal commentstring< comments< lispwords< lisp< expandtab< shiftwidth< softtabstop<'
