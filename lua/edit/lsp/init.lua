@@ -508,14 +508,17 @@ local function init_usercmd()
 
   api.nvim_create_user_command('LspRestart', function()
     local bufnr = api.nvim_get_current_buf()
-    for _, client in ipairs(lsp.get_clients { bufnr = bufnr }) do
-      local config = client.config
-      client:stop(true)
-      vim.defer_fn(function()
-        lsp.start(config)
-        print('Restarted LSP: [' .. client.name .. ']')
-      end, 100)
+    local clients = lsp.get_clients { bufnr = bufnr }
+    if #clients == 0 then
+      return
     end
+
+    local names = vim.tbl_map(function(c)
+      return c.name
+    end, clients)
+
+    vim.cmd.lsp { args = { 'restart' } }
+    log.info('Restarted LSP: [' .. table.concat(names, ', ') .. ']')
   end, { desc = 'Restart lsp of current buffer' })
 end
 
