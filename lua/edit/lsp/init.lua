@@ -219,6 +219,20 @@ local function on_attach(event)
     )
   end
 
+  if Profile.use_ufo_as_fold_provider then
+    map('n', 'K', function()
+      local winid = require 'ufo'.peekFoldedLinesUnderCursor()
+      if not winid then
+        vim.lsp.buf.hover()
+      end
+    end, {
+      desc = 'LspHover',
+      noremap = true,
+      silent = true,
+      buf = bufnr,
+    })
+  end
+
   mux_map('g', 'd', 'lsp_definitions', '[D]efinition')
   mux_map('g', 'D', 'lsp_declarations', '[D]eclarations')
   mux_map(

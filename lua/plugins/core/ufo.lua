@@ -102,7 +102,7 @@ local Ufo = {
       function()
         local winid = require 'ufo'.peekFoldedLinesUnderCursor()
         if not winid then
-          vim.lsp.buf.hover()
+          vim.cmd [[normal! K]]
         end
       end,
       mode = 'n',
