@@ -5,10 +5,14 @@
 local bind = require 'utils.fnx'.bind
 local thunk = require 'utils.fnx'.thunk
 
+local do_format =
+  bind(thunk('conform', 'format'), { async = true, lsp_format = 'fallback' })
+
 ---@type LazyPluginSpec
 local CodeFormatter = {
   'stevearc/conform.nvim',
-  event = { 'BufReadPost', 'BufNewFile' },
+  lazy = true,
+  cmd = { 'Format', 'ConformInfo' },
   ---@module "conform"
   ---@type conform.setupOpts
   opts = {
@@ -27,23 +31,22 @@ local CodeFormatter = {
   },
   config = function(_, opts)
     require 'conform'.setup(opts)
-
-    local do_format =
-      bind(thunk('conform', 'format'), { async = true, lsp_fallback = true })
-
-    vim.keymap.set(
-      'n',
-      '<leader>lf',
-      do_format,
-      { desc = '[F]ormat Current Buffer', noremap = true, silent = true }
-    )
-
     vim.api.nvim_create_user_command(
       'Format',
       do_format,
       { desc = 'Format Current Buffer' }
     )
   end,
+  keys = {
+    {
+      '<leader>lf',
+      do_format,
+      mode = 'n',
+      desc = '[F]ormat Current Buffer',
+      noremap = true,
+      silent = true,
+    },
+  },
 }
 
 return CodeFormatter
