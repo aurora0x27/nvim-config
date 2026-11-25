@@ -261,7 +261,7 @@ end
 ---@type vim.lsp.Config
 local clice = {
   cmd = { 'clice', 'serve' },
-  filetypes = { 'c', 'cpp', 'cuda' },
+  filetypes = Lang.lsp_get_ft 'clice',
   root_markers = { 'clice.toml', 'compile_commands.json', '.git' },
   on_attach = function(client, bufnr)
     vim.api.nvim_buf_create_user_command(
