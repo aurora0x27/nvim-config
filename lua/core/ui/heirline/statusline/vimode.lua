@@ -1,48 +1,13 @@
 --------------------------------------------------------------------------------
 -- Mode identifier -- Hint current mode, shrink to blocks when window is small
 --------------------------------------------------------------------------------
+local MODE_NAME = require 'core.ui.heirline.common.modes'.MODE_NAME
 local ViMode = {
   init = function(self)
     self.mode = vim.fn.mode()
   end,
   static = {
-    mode_name = {
-      n = 'NORMAL',
-      no = 'O-PENDING',
-      nov = 'O-PENDING',
-      noV = 'O-PENDING',
-      ['no\22'] = 'O-PENDING',
-      niI = 'NORMAL',
-      niR = 'NORMAL',
-      niV = 'NORMAL',
-      nt = 'NORMAL',
-      v = 'VISUAL',
-      vs = 'VISUAL',
-      V = 'V-LINE',
-      Vs = 'V-LINE',
-      ['\22'] = 'V-BLOCK',
-      ['\22s'] = 'V-BLOCK',
-      s = 'SELECT',
-      S = 'S-LINE',
-      ['\19'] = 'S-BLOCK',
-      i = 'INSERT',
-      ic = 'INSERT',
-      ix = 'INSERT',
-      R = 'REPLACE',
-      Rc = 'REPLACE',
-      Rx = 'REPLACE',
-      Rv = 'V-REPLACE',
-      Rvc = 'V-REPLACE',
-      Rvx = 'V-REPLACE',
-      c = 'COMMAND',
-      cv = 'EX',
-      ce = 'EX',
-      r = 'CONFIRM',
-      rm = 'MORE',
-      ['r?'] = 'CONFIRM',
-      ['!'] = 'SHELL',
-      t = 'TERMINAL',
-    },
+    mode_name = MODE_NAME,
   },
   provider = function(self)
     if vim.o.columns < 80 then

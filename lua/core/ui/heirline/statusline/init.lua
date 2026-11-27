@@ -13,6 +13,7 @@ local WorkDir = require 'core.ui.heirline.statusline.workdir'
 local BufInfo = require 'core.ui.heirline.statusline.bufinfo'
 local SessionInfo = require 'core.ui.heirline.statusline.session'
 
+local MODE_HL = require 'core.ui.heirline.common.modes'.MODE_HL
 local RightCornerBlock = {
   init = function(self)
     self.mode = vim.fn.mode()
@@ -55,64 +56,10 @@ local RestrictModeFlag = {
   hl = { fg = 'yellow', bold = true },
 }
 
-local ctrl_v = string.char(22)
-local ctrl_s = string.char(19)
-
 --- Status line layout
 local StatusLine = {
   static = {
-    mode_hl = {
-      -- NORMAL family
-      n = 'normal',
-      no = 'normal',
-      nov = 'normal',
-      noV = 'normal',
-      ['no' .. ctrl_v] = 'normal',
-      niI = 'normal',
-      niR = 'normal',
-      niV = 'normal',
-      nt = 'normal',
-
-      -- VISUAL family
-      v = 'visual',
-      vs = 'visual',
-      V = 'visual',
-      Vs = 'visual',
-      [ctrl_v] = 'visual',
-      [ctrl_v .. 's'] = 'visual',
-
-      -- SELECT family
-      s = 'select',
-      S = 'select',
-      [ctrl_s] = 'select',
-
-      -- INSERT family
-      i = 'insert',
-      ic = 'insert',
-      ix = 'insert',
-
-      -- REPLACE family
-      R = 'replace',
-      Rc = 'replace',
-      Rx = 'replace',
-      Rv = 'replace',
-      Rvc = 'replace',
-      Rvx = 'replace',
-
-      -- command family
-      c = 'command',
-      cv = 'command',
-      ce = 'command',
-
-      -- EX mode (still command-like)
-      r = 'confirm', -- "hit-enter" / confirm popup
-      rm = 'confirm', -- "more"
-      ['r?'] = 'confirm', -- confirm query
-      ['!'] = 'command', -- shell-command mode in cmdline
-
-      -- TERMINAL
-      t = 'terminal',
-    },
+    mode_hl = MODE_HL,
   },
   ViMode,
   FileType,
