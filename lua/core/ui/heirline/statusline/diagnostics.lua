@@ -13,24 +13,30 @@ local Icons = {
 local Diagnostics = {
   condition = conditions.has_diagnostics,
   init = function(self)
-    self.errors =
-      #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.ERROR })
-    self.warnings =
-      #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.WARN })
-    self.hints =
-      #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.HINT })
-    self.info =
-      #vim.diagnostic.get(0, { severity = vim.diagnostic.severity.INFO })
+    local diags = vim.diagnostic.get(0)
+    local S = vim.diagnostic.severity
+    local counts = {}
+    for _, i in pairs(S) do
+      counts[i] = 0
+    end
+    for _, diag in ipairs(diags) do
+      local s = diag.severity
+      counts[s] = counts[s] + 1
+    end
+    self.error = counts[S.ERROR]
+    self.warning = counts[S.WARN]
+    self.hint = counts[S.HINT]
+    self.info = counts[S.INFO]
   end,
   {
     provider = function(self)
-      return self.errors > 0 and (Icons.Error .. self.errors .. ' ') or ''
+      return self.error > 0 and (Icons.Error .. self.error .. ' ') or ''
     end,
     hl = { fg = 'red' },
   },
   {
     provider = function(self)
-      return self.warnings > 0 and (Icons.Warn .. self.warnings .. ' ') or ''
+      return self.warning > 0 and (Icons.Warn .. self.warning .. ' ') or ''
     end,
     hl = { fg = 'yellow' },
   },
@@ -38,14 +44,15 @@ local Diagnostics = {
     provider = function(self)
       return self.info > 0 and (Icons.Info .. self.info .. ' ') or ''
     end,
-    hl = { fg = 'teal' },
+    hl = { fg = 'sky' },
   },
   {
     provider = function(self)
-      return self.hints > 0 and (Icons.Hint .. self.hints .. ' ') or ''
+      return self.hint > 0 and (Icons.Hint .. self.hint .. ' ') or ''
     end,
     hl = { fg = 'teal' },
   },
+  update = { 'DiagnosticChanged', 'BufEnter' },
 }
 
 return Diagnostics
