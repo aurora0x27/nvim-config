@@ -9,7 +9,13 @@ local function is_new_file()
     and vim.fn.filereadable(filename) == 0
 end
 
+---@class BufName: HeirlineComponent
+---@field mode? string
+---@field mode_hl? table<string, string>
+
+---@type BufName
 local BufName = {
+  ---@param self BufName
   init = function(self)
     self.mode = vim.fn.mode()
   end,
@@ -45,10 +51,10 @@ local BufName = {
     end
     return prefix .. icon .. filename
   end,
+  ---@param self BufName
   hl = function(self)
     return { fg = self.mode_hl[self.mode] or 'replace', bold = true }
   end,
-  update = true,
 }
 
 return BufName

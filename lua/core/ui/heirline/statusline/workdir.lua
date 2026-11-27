@@ -6,13 +6,21 @@ local get_logical_cwd = tools.get_logical_cwd
 local shorten_path = tools.shorten_path
 
 local CWD = get_logical_cwd()
+
+---@class WorkDir: HeirlineComponent
+---@field cwd? string
+---@field icon? string
+
+---@type WorkDir
 local WorkDir = {
   static = {
     cwd = vim.fn.fnamemodify(CWD, ':~'),
   },
+  ---@param self WorkDir
   init = function(self)
     self.icon = '  ' .. (Profile.allow_workspace_patch and '! ' or ' ')
   end,
+  ---@param self WorkDir
   provider = function(self)
     if vim.o.columns < 80 then
       return ' '

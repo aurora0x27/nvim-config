@@ -6,6 +6,7 @@ local IconLspActive = IconMisc.LspAvailable
 local IconNoActiveLsp = IconMisc.NoActiveLsp
 
 -- Lsp status
+---@type HeirlineComponent
 local LSPInfo = {
   provider = function()
     local clients = vim.lsp.get_clients { bufnr = 0 }

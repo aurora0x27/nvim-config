@@ -64,6 +64,7 @@ local Styles = {
   },
 }
 
+---@return string[]
 local function get_style()
   local theme = Profile.statline_scrollbar_style
   if not Styles[theme] then
@@ -73,11 +74,17 @@ local function get_style()
   end
 end
 
+---@class ScrollBar: HeirlineComponent
+---@field chars? string[]
+
+---@type ScrollBar
 local ScrollBar = {
   static = {
     chars = get_style(),
   },
+  ---@param self ScrollBar
   provider = function(self)
+    ---@type string[]
     local chars = self.chars
     local line_ratio = vim.api.nvim_win_get_cursor(0)[1]
       / vim.api.nvim_buf_line_count(0)

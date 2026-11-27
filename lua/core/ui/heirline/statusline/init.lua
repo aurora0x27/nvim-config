@@ -14,10 +14,18 @@ local BufInfo = require 'core.ui.heirline.statusline.bufinfo'
 local SessionInfo = require 'core.ui.heirline.statusline.session'
 
 local MODE_HL = require 'core.ui.heirline.common.modes'.MODE_HL
+
+---@class RightCornerBlock: HeirlineComponent
+---@field mode? string
+---@field mode_hl? table<string, string>
+
+---@type RightCornerBlock
 local RightCornerBlock = {
+  ---@param self RightCornerBlock
   init = function(self)
     self.mode = vim.fn.mode()
   end,
+  ---@param self RightCornerBlock
   hl = function(self)
     return {
       bg = self.mode_hl[self.mode] or 'blue',
@@ -30,6 +38,10 @@ local RightCornerBlock = {
 
 local IconUI = require 'assets.icons'.get('ui', true)
 
+---@class DebugModeFlag: HeirlineComponent
+---@field icon? string
+
+---@type DebugModeFlag
 local DebugModeFlag = {
   static = {
     icon = IconUI.Bug,
@@ -37,12 +49,17 @@ local DebugModeFlag = {
   condition = function()
     return vim.g.debug_mode == '1'
   end,
+  ---@param self DebugModeFlag
   provider = function(self)
     return self.icon
   end,
   hl = { fg = 'yellow' },
 }
 
+---@class RestrictModeFlag: HeirlineComponent
+---@field icon? string
+
+---@type RestrictModeFlag
 local RestrictModeFlag = {
   static = {
     icon = IconUI.LockAlt,
@@ -50,6 +67,7 @@ local RestrictModeFlag = {
   condition = function()
     return vim.g.nvim_restricted_mode
   end,
+  ---@param self RestrictModeFlag
   provider = function(self)
     return self.icon
   end,
@@ -57,6 +75,7 @@ local RestrictModeFlag = {
 }
 
 --- Status line layout
+---@type HeirlineComponent
 local StatusLine = {
   static = {
     mode_hl = MODE_HL,

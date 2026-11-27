@@ -10,8 +10,16 @@ local Icons = {
   Hint = UI.Hint,
 }
 
+---@class Diagnostics: HeirlineComponent
+---@field error? integer
+---@field warning? integer
+---@field info? integer
+---@field hint? integer
+
+---@type Diagnostics
 local Diagnostics = {
   condition = conditions.has_diagnostics,
+  ---@param self Diagnostics
   init = function(self)
     local diags = vim.diagnostic.get(0)
     local S = vim.diagnostic.severity
@@ -29,24 +37,28 @@ local Diagnostics = {
     self.info = counts[S.INFO]
   end,
   {
+    ---@param self Diagnostics
     provider = function(self)
       return self.error > 0 and (Icons.Error .. self.error .. ' ') or ''
     end,
     hl = { fg = 'red' },
   },
   {
+    ---@param self Diagnostics
     provider = function(self)
       return self.warning > 0 and (Icons.Warn .. self.warning .. ' ') or ''
     end,
     hl = { fg = 'yellow' },
   },
   {
+    ---@param self Diagnostics
     provider = function(self)
       return self.info > 0 and (Icons.Info .. self.info .. ' ') or ''
     end,
     hl = { fg = 'sky' },
   },
   {
+    ---@param self Diagnostics
     provider = function(self)
       return self.hint > 0 and (Icons.Hint .. self.hint .. ' ') or ''
     end,

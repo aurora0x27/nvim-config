@@ -4,6 +4,10 @@
 local IcoUI = require 'assets.icons'.get('ui')
 local IcoMisc = require 'assets.icons'.get('misc')
 
+---@class BufInfo: HeirlineComponent
+---@field icon? { indent: string, bar: string }
+
+---@type BufInfo
 local BufInfo = {
   static = {
     icon = {
@@ -11,6 +15,7 @@ local BufInfo = {
       bar = IcoMisc.Vbar,
     },
   },
+  ---@param self BufInfo
   provider = function(self)
     local enc = #vim.bo.fileencoding ~= 0 and (vim.bo.fileencoding .. ' ') or ''
     return enc
@@ -25,7 +30,6 @@ local BufInfo = {
     return vim.o.columns >= 120
   end,
   hl = { fg = 'text_fg', italic = true },
-  update = true,
 }
 
 return BufInfo

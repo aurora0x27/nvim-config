@@ -1,6 +1,7 @@
 --------------------------------------------------------------------------------
 --- Hint current buffer filetype
 --------------------------------------------------------------------------------
+---@type HeirlineComponent
 local FileType = {
   provider = function()
     local filename, extension = vim.fn.expand '%:t', vim.fn.expand '%:e'
