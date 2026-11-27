@@ -5,10 +5,12 @@ local tools = require 'utils.fs'
 local get_logical_cwd = tools.get_logical_cwd
 local shorten_path = tools.shorten_path
 
+local CWD = get_logical_cwd()
 local WorkDir = {
+  static = {
+    cwd = vim.fn.fnamemodify(CWD, ':~'),
+  },
   init = function(self)
-    local cwd = get_logical_cwd()
-    self.cwd = vim.fn.fnamemodify(cwd, ':~')
     self.icon = '  ' .. (Profile.allow_workspace_patch and '! ' or ' ')
   end,
   provider = function(self)
@@ -26,7 +28,6 @@ local WorkDir = {
       bold = true,
     }
   end,
-  update = true,
 }
 
 return WorkDir
