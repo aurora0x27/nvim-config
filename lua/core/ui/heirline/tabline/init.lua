@@ -10,40 +10,40 @@ local Utils = require 'heirline.utils'
 local BufferBlock = require 'core.ui.heirline.tabline.bufblk'
 local TabBlock = require 'core.ui.heirline.tabline.tabblk'
 
---------------------------------------------------------------------------------
---- FOR TESTING
---------------------------------------------------------------------------------
--- this is the default function used to retrieve buffers
----@return integer[]
-local get_bufs = function()
-  return vim.tbl_filter(function(bufnr)
-    return vim.api.nvim_get_option_value('buflisted', { buf = bufnr })
-  end, vim.api.nvim_list_bufs())
-end
-
--- initialize the buflist cache
----@type integer[]
-local buflist_cache = {}
 local AUG =
   vim.api.nvim_create_augroup('HeirlineBufferTabline', { clear = true })
 
-vim.api.nvim_create_autocmd({ 'VimEnter', 'UIEnter', 'BufAdd', 'BufDelete' }, {
+-- initialize the buflist cache
+---@type integer[]
+local BuflistCache = {}
+---@type boolean
+local Dirty = true
+
+local function ensure_cache()
+  if Dirty then
+    BuflistCache = vim.tbl_filter(function(b)
+      ---@cast b integer
+      return vim.bo[b].buflisted == true
+    end, vim.api.nvim_list_bufs())
+    Dirty = false
+  end
+  return BuflistCache
+end
+
+local function expire()
+  Dirty = true
+end
+
+vim.api.nvim_create_autocmd({ 'BufAdd', 'BufDelete' }, {
   group = AUG,
-  callback = function()
-    vim.schedule(function()
-      local buffers = get_bufs()
-      for i, v in ipairs(buffers) do
-        buflist_cache[i] = v
-      end
-      for i = #buffers + 1, #buflist_cache do
-        buflist_cache[i] = nil
-      end
-    end)
-  end,
+  callback = expire,
 })
---------------------------------------------------------------------------------
---- FOR TESTING
---------------------------------------------------------------------------------
+
+vim.api.nvim_create_autocmd('OptionSet', {
+  group = AUG,
+  pattern = 'buflisted',
+  callback = expire,
+})
 
 ---@type HeirlineComponent
 local Buffers = Utils.make_buflist({ BufferBlock }, {
@@ -52,9 +52,7 @@ local Buffers = Utils.make_buflist({ BufferBlock }, {
 }, {
   provider = Icons.TruncRight,
   hl = { fg = 'overlay2' },
-}, function()
-  return buflist_cache
-end, false)
+}, ensure_cache, false)
 
 ---@type HeirlineComponent
 local Tabs = Utils.make_tablist(TabBlock)
