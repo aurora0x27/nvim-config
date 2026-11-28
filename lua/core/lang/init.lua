@@ -243,7 +243,7 @@ local Data = {
   ---@type {[1]: string, [2]: string}[]
   TSAliasList = {},
 
-  ---@type string[]
+  ---@type table<string, boolean>
   LazyEnablePlugins = {},
 
   ---@type table<string,string[]>
@@ -309,11 +309,13 @@ local CAPABILITY = require 'utils.datadir'.load_set(
   end
 )
 
----@class LangFeatTbl
----@field lsp boolean
----@field fmt boolean
----@field ts boolean
----@field plg boolean
+---@alias LangFeats
+---| 'lsp'
+---| 'fmt'
+---| 'ts'
+---| 'plg'
+
+---@alias LangFeatTbl table<LangFeats, boolean>
 
 local LANG_FEAT_TBL_DEFAULT = { fmt = true, lsp = true, ts = true, plg = true }
 
@@ -364,11 +366,11 @@ local function generate_lists()
   local function process_spec(lang, spec, feat)
     if feat.plg and spec.plugins then
       if type(spec.plugins) == 'string' then
-        table.insert(Data.LazyEnablePlugins, spec.plugins)
+        Data.LazyEnablePlugins[spec.plugins] = true
       elseif type(spec.plugins) == 'table' then
         ---@diagnostic disable:param-type-mismatch
         for _, i in ipairs(spec.plugins) do
-          table.insert(Data.LazyEnablePlugins, i)
+          Data.LazyEnablePlugins[i] = true
         end
       else
         err('%s.plugins is %s, expected string', lang, type(spec.plugins))
@@ -536,7 +538,7 @@ function M.setup(opt)
 end
 
 ---@param lang string
----@param feat "lsp"|"fmt"|"ts"|"plg"
+---@param feat LangFeats
 ---@return boolean
 function M.is_supported(lang, feat)
   local l = Data.EnabledLangs[lang]
@@ -546,25 +548,27 @@ function M.is_supported(lang, feat)
   return l[feat] == true
 end
 
----@param lang string
----@param feat "lsp"|"fmt"|"ts"
+---@param name string
 ---@return boolean
-function M.has_capability(lang, feat)
-  if CAPABILITY[lang] then
-    return CAPABILITY[lang][feat] and true or false
-  else
-    return false
-  end
+local function is_plugin_enabled_impl(name)
+  return Data.LazyEnablePlugins[name] == true
 end
 
+M.is_plugin_enabled = is_plugin_enabled_impl
+
 function M.plugin_enable_predicate(name, spec)
-  if vim.tbl_contains(Data.LazyEnablePlugins, name) then
+  if is_plugin_enabled_impl(name) then
     spec.enabled = true
   end
 end
 
 function M.get_lazy_enable_lists()
-  return Data.LazyEnablePlugins
+  local sorted_pairs = require 'utils.tblx'.sorted_pairs
+  local list = {}
+  for name, _ in sorted_pairs(Data.LazyEnablePlugins) do
+    table.insert(list, name)
+  end
+  return list
 end
 
 ---@return string[]
