@@ -503,7 +503,7 @@ local function patch_readme(manifest, lang, categories)
         goto continue
       end
     end
-    append_line('- ' .. category_text)
+    append_line('- **' .. category_text .. '**')
     for item, _ in sorted_pairs(items) do
       local doctext = gettext(manifest, item, lang)
       local decl = manifest[item]
@@ -525,20 +525,14 @@ local function patch_readme(manifest, lang, categories)
           append_line(padding .. doc[i])
         end
       end
-      append_line(padding .. '- **Type:** `' .. decl.type .. '`')
-      append_line(padding .. '- **ENV:** `NVIM_' .. string.upper(item) .. '`')
-      append_line(
-        padding .. '- **Defaults:** `' .. serialize(decl.default) .. '`'
-      )
+      append_line(padding .. '- Type: `' .. decl.type .. '`')
+      append_line(padding .. '- Env: `NVIM_' .. string.upper(item) .. '`')
+      append_line(padding .. '- Defaults: `' .. serialize(decl.default) .. '`')
       if decl.enum then
-        local values_line = padding .. '- **Values:** '
-        for i, val in ipairs(decl.enum) do
-          values_line = values_line .. padding .. '`' .. val
-          if i == #decl.enum then
-            values_line = values_line .. '`'
-          else
-            values_line = values_line .. '`,'
-          end
+        append_line(padding .. '- Values:')
+        for _, val in ipairs(decl.enum) do
+          local value_line = padding .. '  - `' .. val .. '`'
+          append_line(value_line)
         end
       end
       empty_line()

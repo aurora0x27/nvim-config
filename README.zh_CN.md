@@ -82,164 +82,185 @@ nvim # 在此配置下启动 Neovim，无需修改您的 ~/.local/share 文件
 
 <!-- docgen@profile -->
 
-- 大文件支持
+- **大文件支持**
   - _`bigfile_size_byte`_ — 触发大文件模式的缓冲区字节数
-    - **Type:** `number`
-    - **ENV:** `NVIM_BIGFILE_SIZE_BYTE`
-    - **Defaults:** `2097152`
+    - Type: `number`
+    - Env: `NVIM_BIGFILE_SIZE_BYTE`
+    - Defaults: `2097152`
 
   - _`bigfile_size_line`_ — 触发大文件模式的行数
-    - **Type:** `number`
-    - **ENV:** `NVIM_BIGFILE_SIZE_LINE`
-    - **Defaults:** `100000`
+    - Type: `number`
+    - Env: `NVIM_BIGFILE_SIZE_LINE`
+    - Defaults: `100000`
 
-- 语言模块
+- **语言模块**
   - _`lang_blacklist`_ — 禁用语言配置，默认禁用，以逗号分隔
-    - **Type:** `string`
-    - **ENV:** `NVIM_LANG_BLACKLIST`
-    - **Defaults:** `'all'`
+    - Type: `string`
+    - Env: `NVIM_LANG_BLACKLIST`
+    - Defaults: `'all'`
 
   - _`lang_levels`_ — 语言特性配置
     语法：字符串 `c:full;cpp:none;rust:lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
     禁用 C++ 的所有功能，启用 tree-sitter 和 lsp，禁用 Rust 的格式化程序.
-    - **Type:** `string`
-    - **ENV:** `NVIM_LANG_LEVELS`
-    - **Defaults:** `''`
+    - Type: `string`
+    - Env: `NVIM_LANG_LEVELS`
+    - Defaults: `''`
 
   - _`lang_whitelist`_ — 启用语言配置，默认启用，以逗号分隔
-    - **Type:** `string`
-    - **ENV:** `NVIM_LANG_WHITELIST`
-    - **Defaults:** `''`
+    - Type: `string`
+    - Env: `NVIM_LANG_WHITELIST`
+    - Defaults: `''`
 
-- LSP
+- **LSP**
   - _`clang_format_path`_ — 指定 `clang-format` 二进制文件路径
-    - **Type:** `string`
-    - **ENV:** `NVIM_CLANG_FORMAT_PATH`
-    - **Defaults:** `'clang-format'`
+    - Type: `string`
+    - Env: `NVIM_CLANG_FORMAT_PATH`
+    - Defaults: `'clang-format'`
 
   - _`clangd_path`_ — 指定 `clangd` 二进制文件路径
-    - **Type:** `string`
-    - **ENV:** `NVIM_CLANGD_PATH`
-    - **Defaults:** `'clangd'`
+    - Type: `string`
+    - Env: `NVIM_CLANGD_PATH`
+    - Defaults: `'clangd'`
 
   - _`enable_inlay_hint`_ — 默认开启 lsp 的 inlay hint 特性如果有此能力
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ENABLE_INLAY_HINT`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ENABLE_INLAY_HINT`
+    - Defaults: `false`
 
   - _`use_clice`_ — 使用 `clice` 作为 cpp 语言服务器
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_USE_CLICE`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_USE_CLICE`
+    - Defaults: `false`
 
   - _`use_emmylua_ls`_ — 使用 `emmylua_ls` 作为 Lua 语言服务器
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_USE_EMMYLUA_LS`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_USE_EMMYLUA_LS`
+    - Defaults: `false`
 
-- 其他
+- **其他**
   - _`blink_use_binary`_ — blink.cmp 使用预编译二进制文件代替自行编译
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_BLINK_USE_BINARY`
-    - **Defaults:** `true`
+    - Type: `boolean`
+    - Env: `NVIM_BLINK_USE_BINARY`
+    - Defaults: `true`
 
-- 持久化
+- **持久化**
   - _`persist_local_dir`_ — 用于存放工作区本地持久化数据的目录（相对于工作区根目录）。
-    - **Type:** `string`
-    - **ENV:** `NVIM_PERSIST_LOCAL_DIR`
-    - **Defaults:** `'.cache/nvim/'`
+    - Type: `string`
+    - Env: `NVIM_PERSIST_LOCAL_DIR`
+    - Defaults: `'.cache/nvim/'`
 
   - _`persist_local_mode`_ — 将指定的持久化功能存储到当前工作区。支持：`session|undo|shada|swap|wb`。
-    - **Type:** `string`
-    - **ENV:** `NVIM_PERSIST_LOCAL_MODE`
-    - **Defaults:** `'none'`
+    - Type: `string`
+    - Env: `NVIM_PERSIST_LOCAL_MODE`
+    - Defaults: `'none'`
 
   - _`persist_mode`_ — 启用持久化功能。支持：`session|undo|shada|swap|wb`。
-    - **Type:** `string`
-    - **ENV:** `NVIM_PERSIST_MODE`
-    - **Defaults:** `'none'`
+    - Type: `string`
+    - Env: `NVIM_PERSIST_MODE`
+    - Defaults: `'none'`
 
-- 生活质量(QoL)
+- **生活质量(QoL)**
   - _`disable_im_switch`_ — 禁用自动输入法切换
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_DISABLE_IM_SWITCH`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_DISABLE_IM_SWITCH`
+    - Defaults: `false`
 
   - _`shctl_opt_base`_ — `sh` 插件选项的默认覆盖值
-    - **Type:** `string`
-    - **ENV:** `NVIM_SHCTL_OPT_BASE`
-    - **Defaults:** `'interp=fish,'`
+    - Type: `string`
+    - Env: `NVIM_SHCTL_OPT_BASE`
+    - Defaults: `'interp=fish,'`
 
   - _`use_neogit`_ — 使用 [`neogit`](https://github.com/neogitorg/neogit) 作为增强的 git 客户端.
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_USE_NEOGIT`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_USE_NEOGIT`
+    - Defaults: `false`
 
   - _`use_ufo_as_fold_provider`_ — 使用 [`nvim-ufo`](https://github.com/kevinhwang91/nvim-ufo) 作为默认的折叠提供来源, 获得更好的代码折叠体验.
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_USE_UFO_AS_FOLD_PROVIDER`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_USE_UFO_AS_FOLD_PROVIDER`
+    - Defaults: `false`
 
-- 终端
+- **终端**
   - _`integrated_terminal_shell`_ — 为集成终端设置 shell, 默认为 zsh
-    - **Type:** `string`
-    - **ENV:** `NVIM_INTEGRATED_TERMINAL_SHELL`
-    - **Defaults:** `'zsh'`
+    - Type: `string`
+    - Env: `NVIM_INTEGRATED_TERMINAL_SHELL`
+    - Defaults: `'zsh'`
 
-- 用户界面
+- **用户界面**
   - _`dashboard_art_name`_ — 选择仪表盘上的 ASCII 艺术字
-    - **Type:** `DashboardArtName`
-    - **ENV:** `NVIM_DASHBOARD_ART_NAME`
-    - **Defaults:** `'Ayanami Rei'`
+    - Type: `DashboardArtName`
+    - Env: `NVIM_DASHBOARD_ART_NAME`
+    - Defaults: `'Ayanami Rei'`
+    - Values:
+      - `DoomNvim`
+      - `Ayanami Rei`
+      - `Vscode`
+      - `Saturn`
+      - `Saiba Momoi`
+      - `Lenin`
+      - `Default`
 
   - _`diagnose_level`_ — 要显示的最低诊断信息级别
-    - **Type:** `DiagnoseLevel`
-    - **ENV:** `NVIM_DIAGNOSE_LEVEL`
-    - **Defaults:** `'hint'`
+    - Type: `DiagnoseLevel`
+    - Env: `NVIM_DIAGNOSE_LEVEL`
+    - Defaults: `'hint'`
+    - Values:
+      - `hint`
+      - `info`
+      - `warn`
+      - `error`
 
   - _`diagnose_mode`_ — 诊断显示级别，
     选项为 `'inline'|'detailed'|'pretty'`，`inline` 表示使用虚拟文本显示诊断信息，
     `detailed` 表示使用额外的虚拟行显示诊断信息，`pretty` 表示使用额外的插件
     -- `tiny-inline-diagnostic` 用于显示诊断信息，默认为 `inline`
-    - **Type:** `DiagnoseMode`
-    - **ENV:** `NVIM_DIAGNOSE_MODE`
-    - **Defaults:** `'inline'`
+    - Type: `DiagnoseMode`
+    - Env: `NVIM_DIAGNOSE_MODE`
+    - Defaults: `'inline'`
+    - Values:
+      - `inline`
+      - `pretty`
+      - `detailed`
 
   - _`diagnose_with_fancy_underline`_ — 是否使用花哨的下划线，**需要终端和 tmux 支持**
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_DIAGNOSE_WITH_FANCY_UNDERLINE`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_DIAGNOSE_WITH_FANCY_UNDERLINE`
+    - Defaults: `false`
 
   - _`enable_current_line_blame`_ — 启用行尾的虚拟文本行 git blame 显示
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ENABLE_CURRENT_LINE_BLAME`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ENABLE_CURRENT_LINE_BLAME`
+    - Defaults: `false`
 
   - _`enable_relative_lnum`_ — 使用相对行号
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ENABLE_RELATIVE_LNUM`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ENABLE_RELATIVE_LNUM`
+    - Defaults: `false`
 
   - _`enable_sticky_buffer`_ — 为每个窗口启用粘性缓冲区
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ENABLE_STICKY_BUFFER`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ENABLE_STICKY_BUFFER`
+    - Defaults: `false`
 
   - _`statline_scrollbar_style`_ — 选择用于显示光标位置的滚动条样式
-    - **Type:** `StatusScrollbarStyle`
-    - **ENV:** `NVIM_STATLINE_SCROLLBAR_STYLE`
-    - **Defaults:** `'moon'`
+    - Type: `StatusScrollbarStyle`
+    - Env: `NVIM_STATLINE_SCROLLBAR_STYLE`
+    - Defaults: `'moon'`
+    - Values:
+      - `sbar`
+      - `circle`
+      - `moon`
 
   - _`transparent_mode`_ — 启用透明模式
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_TRANSPARENT_MODE`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_TRANSPARENT_MODE`
+    - Defaults: `false`
 
-- 工作区
+- **工作区**
   - _`allow_workspace_patch`_ — 允许从工作区 patch 加载可执行运行时文件
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ALLOW_WORKSPACE_PATCH`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ALLOW_WORKSPACE_PATCH`
+    - Defaults: `false`
 
 <!-- enddoc@profile -->
 

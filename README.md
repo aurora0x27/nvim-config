@@ -84,165 +84,186 @@ inherit the value resolved so far. Here're customizable items:
 
 <!-- docgen@profile -->
 
-- Big File
+- **Big File**
   - _`bigfile_size_byte`_ — buffer byte size that triggers bigfile mode
-    - **Type:** `number`
-    - **ENV:** `NVIM_BIGFILE_SIZE_BYTE`
-    - **Defaults:** `2097152`
+    - Type: `number`
+    - Env: `NVIM_BIGFILE_SIZE_BYTE`
+    - Defaults: `2097152`
 
   - _`bigfile_size_line`_ — line count that triggers bigfile mode
-    - **Type:** `number`
-    - **ENV:** `NVIM_BIGFILE_SIZE_LINE`
-    - **Defaults:** `100000`
+    - Type: `number`
+    - Env: `NVIM_BIGFILE_SIZE_LINE`
+    - Defaults: `100000`
 
-- Lang
+- **Lang**
   - _`lang_blacklist`_ — disabled lang configs, default none, split by ','
-    - **Type:** `string`
-    - **ENV:** `NVIM_LANG_BLACKLIST`
-    - **Defaults:** `'all'`
+    - Type: `string`
+    - Env: `NVIM_LANG_BLACKLIST`
+    - Defaults: `'all'`
 
   - _`lang_levels`_ — lang feature config.
     syntax: string `c:full;cpp:none;rust:lsp,+ts,-fmt` means enable full
     feature for c, disable all features for cpp, enable tree-sitter and lsp,
     disable formatter for rust.
-    - **Type:** `string`
-    - **ENV:** `NVIM_LANG_LEVELS`
-    - **Defaults:** `''`
+    - Type: `string`
+    - Env: `NVIM_LANG_LEVELS`
+    - Defaults: `''`
 
   - _`lang_whitelist`_ — enabled lang configs, default all, split by ','
-    - **Type:** `string`
-    - **ENV:** `NVIM_LANG_WHITELIST`
-    - **Defaults:** `''`
+    - Type: `string`
+    - Env: `NVIM_LANG_WHITELIST`
+    - Defaults: `''`
 
-- LSP
+- **LSP**
   - _`clang_format_path`_ — assign `clang-format` binary path
-    - **Type:** `string`
-    - **ENV:** `NVIM_CLANG_FORMAT_PATH`
-    - **Defaults:** `'clang-format'`
+    - Type: `string`
+    - Env: `NVIM_CLANG_FORMAT_PATH`
+    - Defaults: `'clang-format'`
 
   - _`clangd_path`_ — assign `clangd` binary path
-    - **Type:** `string`
-    - **ENV:** `NVIM_CLANGD_PATH`
-    - **Defaults:** `'clangd'`
+    - Type: `string`
+    - Env: `NVIM_CLANGD_PATH`
+    - Defaults: `'clangd'`
 
   - _`enable_inlay_hint`_ — default enable lsp inlay hint if has capability
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ENABLE_INLAY_HINT`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ENABLE_INLAY_HINT`
+    - Defaults: `false`
 
   - _`use_clice`_ — use `clice` as cpp language server
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_USE_CLICE`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_USE_CLICE`
+    - Defaults: `false`
 
   - _`use_emmylua_ls`_ — use `emmylua_ls` as lua language server
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_USE_EMMYLUA_LS`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_USE_EMMYLUA_LS`
+    - Defaults: `false`
 
-- Misc
+- **Misc**
   - _`blink_use_binary`_ — blink.cmp use prebuild binary instead of building
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_BLINK_USE_BINARY`
-    - **Defaults:** `true`
+    - Type: `boolean`
+    - Env: `NVIM_BLINK_USE_BINARY`
+    - Defaults: `true`
 
-- Persistence
+- **Persistence**
   - _`persist_local_dir`_ — Workspace-relative directory used to store local persistence data.
-    - **Type:** `string`
-    - **ENV:** `NVIM_PERSIST_LOCAL_DIR`
-    - **Defaults:** `'.cache/nvim/'`
+    - Type: `string`
+    - Env: `NVIM_PERSIST_LOCAL_DIR`
+    - Defaults: `'.cache/nvim/'`
 
   - _`persist_local_mode`_ — Store selected persistence features in the current workspace. Supported items: `session|undo|shada|swap|wb`.
-    - **Type:** `string`
-    - **ENV:** `NVIM_PERSIST_LOCAL_MODE`
-    - **Defaults:** `'none'`
+    - Type: `string`
+    - Env: `NVIM_PERSIST_LOCAL_MODE`
+    - Defaults: `'none'`
 
   - _`persist_mode`_ — Enable persistence features. Supported items: `session|undo|shada|swap|wb`.
-    - **Type:** `string`
-    - **ENV:** `NVIM_PERSIST_MODE`
-    - **Defaults:** `'none'`
+    - Type: `string`
+    - Env: `NVIM_PERSIST_MODE`
+    - Defaults: `'none'`
 
-- QoL
+- **QoL**
   - _`disable_im_switch`_ — disable auto im switcher
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_DISABLE_IM_SWITCH`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_DISABLE_IM_SWITCH`
+    - Defaults: `false`
 
   - _`shctl_opt_base`_ — Base option override for `sh` plugin
-    - **Type:** `string`
-    - **ENV:** `NVIM_SHCTL_OPT_BASE`
-    - **Defaults:** `'interp=fish,'`
+    - Type: `string`
+    - Env: `NVIM_SHCTL_OPT_BASE`
+    - Defaults: `'interp=fish,'`
 
   - _`use_neogit`_ — use [`neogit`](https://github.com/neogitorg/neogit) as enhanced git client
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_USE_NEOGIT`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_USE_NEOGIT`
+    - Defaults: `false`
 
   - _`use_ufo_as_fold_provider`_ — use [`nvim-ufo`](https://github.com/kevinhwang91/nvim-ufo) as fold provider to get better code fold experience
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_USE_UFO_AS_FOLD_PROVIDER`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_USE_UFO_AS_FOLD_PROVIDER`
+    - Defaults: `false`
 
-- Terminal
+- **Terminal**
   - _`integrated_terminal_shell`_ — choose integrated terminal shell, default zsh
-    - **Type:** `string`
-    - **ENV:** `NVIM_INTEGRATED_TERMINAL_SHELL`
-    - **Defaults:** `'zsh'`
+    - Type: `string`
+    - Env: `NVIM_INTEGRATED_TERMINAL_SHELL`
+    - Defaults: `'zsh'`
 
-- UI
+- **UI**
   - _`dashboard_art_name`_ — choose an ascii art on dashboard
-    - **Type:** `DashboardArtName`
-    - **ENV:** `NVIM_DASHBOARD_ART_NAME`
-    - **Defaults:** `'Ayanami Rei'`
+    - Type: `DashboardArtName`
+    - Env: `NVIM_DASHBOARD_ART_NAME`
+    - Defaults: `'Ayanami Rei'`
+    - Values:
+      - `DoomNvim`
+      - `Ayanami Rei`
+      - `Vscode`
+      - `Saturn`
+      - `Saiba Momoi`
+      - `Lenin`
+      - `Default`
 
   - _`diagnose_level`_ — minimal level of diagnostic messages to display
-    - **Type:** `DiagnoseLevel`
-    - **ENV:** `NVIM_DIAGNOSE_LEVEL`
-    - **Defaults:** `'hint'`
+    - Type: `DiagnoseLevel`
+    - Env: `NVIM_DIAGNOSE_LEVEL`
+    - Defaults: `'hint'`
+    - Values:
+      - `hint`
+      - `info`
+      - `warn`
+      - `error`
 
   - _`diagnose_mode`_ — diagnose display level.
     options are `'inline'|'detailed'|'pretty'`, `inline` means use virtual text
     to display diagnostic messages, `detailed` means use extra virtual lines,
     `pretty` means use extra plugin -- `tiny-inline-diagnostic` to display
-    - **Type:** `DiagnoseMode`
-    - **ENV:** `NVIM_DIAGNOSE_MODE`
-    - **Defaults:** `'inline'`
+    - Type: `DiagnoseMode`
+    - Env: `NVIM_DIAGNOSE_MODE`
+    - Defaults: `'inline'`
+    - Values:
+      - `inline`
+      - `pretty`
+      - `detailed`
 
   - _`diagnose_with_fancy_underline`_ — use fancy curl underline. **need terminal and tmux support**
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_DIAGNOSE_WITH_FANCY_UNDERLINE`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_DIAGNOSE_WITH_FANCY_UNDERLINE`
+    - Defaults: `false`
 
   - _`enable_current_line_blame`_ — enable virtual text line blame at the end of line
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ENABLE_CURRENT_LINE_BLAME`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ENABLE_CURRENT_LINE_BLAME`
+    - Defaults: `false`
 
   - _`enable_relative_lnum`_ — use relative number
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ENABLE_RELATIVE_LNUM`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ENABLE_RELATIVE_LNUM`
+    - Defaults: `false`
 
   - _`enable_sticky_buffer`_ — enable sticky buffer for each window
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ENABLE_STICKY_BUFFER`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ENABLE_STICKY_BUFFER`
+    - Defaults: `false`
 
   - _`statline_scrollbar_style`_ — heirline scroll bar style, which displays cursor position
-    - **Type:** `StatusScrollbarStyle`
-    - **ENV:** `NVIM_STATLINE_SCROLLBAR_STYLE`
-    - **Defaults:** `'moon'`
+    - Type: `StatusScrollbarStyle`
+    - Env: `NVIM_STATLINE_SCROLLBAR_STYLE`
+    - Defaults: `'moon'`
+    - Values:
+      - `sbar`
+      - `circle`
+      - `moon`
 
   - _`transparent_mode`_ — enable transparent mode
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_TRANSPARENT_MODE`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_TRANSPARENT_MODE`
+    - Defaults: `false`
 
-- Workspace
+- **Workspace**
   - _`allow_workspace_patch`_ — load executable runtime files from the workspace patch
-    - **Type:** `boolean`
-    - **ENV:** `NVIM_ALLOW_WORKSPACE_PATCH`
-    - **Defaults:** `false`
+    - Type: `boolean`
+    - Env: `NVIM_ALLOW_WORKSPACE_PATCH`
+    - Defaults: `false`
 
 <!-- enddoc@profile -->
 
