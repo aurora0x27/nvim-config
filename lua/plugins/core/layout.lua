@@ -97,13 +97,6 @@ local Layout = {
       'BufEnter',
       'WinEnter',
     },
-    -- enable or disable a multiplexer integration;
-    -- automatically determined, unless explicitly disabled or set,
-    -- by checking the $TERM_PROGRAM environment variable,
-    -- and the $KITTY_LISTEN_ON environment variable for Kitty.
-    -- You can also set this value by setting `vim.g.smart_splits_multiplexer_integration`
-    -- before the plugin is loaded (e.g. for lazy environments).
-    multiplexer_integration = 'tmux',
     -- disable multiplexer navigation if current multiplexer pane is zoomed
     -- this functionality is only supported on tmux and Wezterm due to kitty
     -- not having a way to check if a pane is zoomed
