@@ -7,4 +7,4 @@ vim.keymap.set(
 )
 vim.keymap.set('n', 'q', [[<cmd>q<cr>]], { silent = true, buf = 0 })
 vim.wo.number = false
-vim.wo.relativenumber = false
+vim.opt_local.relativenumber = false
