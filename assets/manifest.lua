@@ -24,10 +24,10 @@ local Decls = {
     `pretty` means use extra plugin -- `tiny-inline-diagnostic` to display]],
     category = 'ui',
     i18n = {
-      zh_CN = [[ 诊断显示级别，
-      选项为 `'inline'|'detailed'|'pretty'`，`inline` 表示使用虚拟文本显示诊断信息，
-      `detailed` 表示使用额外的虚拟行显示诊断信息，`pretty` 表示使用额外的插件
-      -- `tiny-inline-diagnostic` 用于显示诊断信息，默认为 `inline`]],
+      zh_CN = [[ 诊断显示级别,
+      选项为 `'inline'|'detailed'|'pretty'`, `inline` 表示使用虚拟文本显示诊断信息,
+      `detailed` 表示使用额外的虚拟行显示诊断信息, `pretty` 表示使用额外的插件
+      -- `tiny-inline-diagnostic` 用于显示诊断信息, 默认为 `inline`]],
     },
     enum = {
       'inline',
@@ -58,7 +58,7 @@ local Decls = {
     desc = 'use fancy curl underline. **need terminal and tmux support**',
     category = 'ui',
     i18n = {
-      zh_CN = '是否使用花哨的下划线，**需要终端和 tmux 支持**',
+      zh_CN = '是否使用花哨的下划线, **需要终端和 tmux 支持**',
     },
   },
 
@@ -177,7 +177,7 @@ local Decls = {
     desc = [[languages to remove from the whitelist candidate set, split by ',']],
     category = 'lang',
     i18n = {
-      zh_CN = '从白名单候选集中排除的语言，以逗号分隔',
+      zh_CN = '从白名单候选集中排除的语言, 以逗号分隔',
     },
   },
 
@@ -187,7 +187,7 @@ local Decls = {
     desc = [[candidate languages to enable; empty means none, 'all' means every language; split by ',']],
     category = 'lang',
     i18n = {
-      zh_CN = '候选语言列表，默认为空表示不启用任何语言，all 表示全部语言，以逗号分隔',
+      zh_CN = '候选语言列表, 默认为空表示不启用任何语言, all 表示全部语言, 以逗号分隔',
     },
   },
 
@@ -202,8 +202,8 @@ local Decls = {
     category = 'lang',
     i18n = {
       zh_CN = [[语言特性配置
-      语法：字符串 `c:full;cpp:none;rust:none,+lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
-      禁用 C++ 的所有功能，启用 tree-sitter 和 lsp，禁用 Rust 的格式化程序. `full` 设置
+      语法: 字符串 `c:full;cpp:none;rust:none,+lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
+      禁用 C++ 的所有功能, 启用 tree-sitter 和 lsp, 禁用 Rust 的格式化程序. `full` 设置
       所有的特性为 `true`, `none` 设置所有特性为 false, `reset` 复位当前覆盖.]],
     },
   },
@@ -295,7 +295,7 @@ local Decls = {
     category = 'persist',
     desc = 'Enable persistence features. Supported items: `session|undo|shada|swap|wb`.',
     i18n = {
-      zh_CN = '启用持久化功能。支持：`session|undo|shada|swap|wb`。',
+      zh_CN = '启用持久化功能. 支持: `session|undo|shada|swap|wb`.',
     },
   },
 
@@ -305,7 +305,7 @@ local Decls = {
     category = 'persist',
     desc = 'Store selected persistence features in the current workspace. Supported items: `session|undo|shada|swap|wb`.',
     i18n = {
-      zh_CN = '将指定的持久化功能存储到当前工作区。支持：`session|undo|shada|swap|wb`。',
+      zh_CN = '将指定的持久化功能存储到当前工作区. 支持: `session|undo|shada|swap|wb`.',
     },
   },
 
@@ -315,7 +315,7 @@ local Decls = {
     category = 'persist',
     desc = 'Workspace-relative directory used to store local persistence data.',
     i18n = {
-      zh_CN = '用于存放工作区本地持久化数据的目录（相对于工作区根目录）。',
+      zh_CN = '用于存放工作区本地持久化数据的目录(相对于工作区根目录).',
     },
   },
 

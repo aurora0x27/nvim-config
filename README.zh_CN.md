@@ -18,12 +18,12 @@
 
 ## 与众不同之处
 
-大多数配置都是插件列表加上选项。而这个配置是**围绕工作流程**进行优化的：
+大多数配置都是插件列表加上选项. 而这个配置是**围绕工作流程**进行优化的:
 
-- **以数据而非代码的形式进行配置。** 一个用户级 `nvimrc.json` 文件加上环境变量即可驱动主要功能——特性、语言、诊断。工作区可以选择合并自己的 patch 配置和运行时文件，无需费力地在 Lua 代码中摸索。
-- **插件更少，行为经过精心调校。** 通知、消息、命令行、标签页和会话功能都经过重新实现，以适应这种工作流程。
+- **以数据而非代码的形式进行配置** 一个用户级 `nvimrc.json` 文件加上环境变量即可驱动主要功能——特性, 语言, 诊断. 工作区可以选择合并自己的 patch 配置和运行时文件, 无需费力地在 Lua 代码中摸索.
+- **插件更少, 行为经过精心调校** 通知, 消息, 命令行, 标签页和会话功能都经过重新实现, 以适应这种工作流程.
 
-此外，还有一些常用功能——代码补全、模糊查找、Treesitter、LSP、格式化、状态栏。没有什么特别之处。
+此外, 还有一些常用功能——代码补全, 模糊查找, Treesitter, LSP, 格式化, 状态栏. 没有什么特别之处.
 
 ## 示例展示
 
@@ -33,7 +33,7 @@
 
 ## 依赖项
 
-在运行配置之前，需要安装一些二进制文件。
+在运行配置之前, 需要安装一些二进制文件.
 
 - `node` 和 `yarn` 用于 Markdown 预览器
 
@@ -47,9 +47,9 @@
 
 - `tree-sitter` 被 `nvim-treesitter` 需要
 
-- `fcitx5-remote`（Linux、MacOS 系统）用于 ime-switcher（输入法切换器）
+- `fcitx5-remote`(Linux, MacOS 系统)用于 ime-switcher(输入法切换器)
 
-- `win32yank.exe`（Windows 系统）用于系统剪贴板支持
+- `win32yank.exe`(Windows 系统)用于系统剪贴板支持
 
 - `cargo` 完整的 `rust` 工具鏈, 是 `blink.cmp` 的可選依賴
 
@@ -59,26 +59,26 @@
 
 ## 立即尝试
 
-无需修改您的原始配置，即可立即尝试。
+无需修改您的原始配置, 即可立即尝试.
 
 ```bash
-./venv # 启动一个虚拟环境 shell，它实际上是一个沙盒 shell，隔离了插件、缓存和运行时文件
-nvim # 在此配置下启动 Neovim，无需修改您的 ~/.local/share 文件
+./venv # 启动一个虚拟环境 shell, 它实际上是一个沙盒 shell, 隔离了插件, 缓存和运行时文件
+nvim # 在此配置下启动 Neovim, 无需修改您的 ~/.local/share 文件
 ```
 
 - `venv` 使用:
-  - 运行 `./venv -h` 查看全部选项。
+  - 运行 `./venv -h` 查看全部选项.
   - 使用 `NVIM_BINARY` 来指定 nvim 二进制的 _绝对路径_ `NVIM_BINARY=/opt/nvim@fresh/bin/nvim ./venv`
-  - 沙盒默认启动 fish；使用 `-sh zsh` 可改为启动 zsh。
-  - 使用 `-prof-count` 和 `-prof-warmup` 配置 `prof-startup` 命令。
+  - 沙盒默认启动 fish; 使用 `-sh zsh` 可改为启动 zsh.
+  - 使用 `-prof-count` 和 `-prof-warmup` 配置 `prof-startup` 命令.
 
-或者，您可以将仓库下载到 `~/.config/<name>`, 然后运行 `NVIM_APPNAME=<name> nvim` 来启动它。
+或者, 您可以将仓库下载到 `~/.config/<name>`, 然后运行 `NVIM_APPNAME=<name> nvim` 来启动它.
 
 ## 可选特性
 
-某些功能是可选的，由一个json文件——`nvimrc.json` 控制，该文件应放置在您的配置目录下。
-配置的解析顺序为：内置默认值 → 全局 `nvimrc.json` → 工作区补丁 `nvimrc.json` → `NVIM_*` 环境变量。
-文件中缺失的键会回退到上一级，字符串可使用 `$@` 继承已解析的值。以下是可自定义项目：
+某些功能是可选的, 由一个json文件——`nvimrc.json` 控制, 该文件应放置在您的配置目录下.
+配置的解析顺序为: 内置默认值 → 全局 `nvimrc.json` → 工作区补丁 `nvimrc.json` → `NVIM_*` 环境变量.
+文件中缺失的键会回退到上一级, 字符串可使用 `$@` 继承已解析的值. 以下是可自定义项目:
 
 <!-- docgen@profile -->
 
@@ -94,20 +94,20 @@ nvim # 在此配置下启动 Neovim，无需修改您的 ~/.local/share 文件
     - Defaults: `100000`
 
 - **语言模块**
-  - _`lang_blacklist`_ — 从白名单候选集中排除的语言，以逗号分隔
+  - _`lang_blacklist`_ — 从白名单候选集中排除的语言, 以逗号分隔
     - Type: `string`
     - Env: `NVIM_LANG_BLACKLIST`
     - Defaults: `''`
 
   - _`lang_levels`_ — 语言特性配置
-    语法：字符串 `c:full;cpp:none;rust:none,+lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
-    禁用 C++ 的所有功能，启用 tree-sitter 和 lsp，禁用 Rust 的格式化程序. `full` 设置
+    语法: 字符串 `c:full;cpp:none;rust:none,+lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
+    禁用 C++ 的所有功能, 启用 tree-sitter 和 lsp, 禁用 Rust 的格式化程序. `full` 设置
     所有的特性为 `true`, `none` 设置所有特性为 false, `reset` 复位当前覆盖.
     - Type: `string`
     - Env: `NVIM_LANG_LEVELS`
     - Defaults: `''`
 
-  - _`lang_whitelist`_ — 候选语言列表，默认为空表示不启用任何语言，all 表示全部语言，以逗号分隔
+  - _`lang_whitelist`_ — 候选语言列表, 默认为空表示不启用任何语言, all 表示全部语言, 以逗号分隔
     - Type: `string`
     - Env: `NVIM_LANG_WHITELIST`
     - Defaults: `''`
@@ -145,17 +145,17 @@ nvim # 在此配置下启动 Neovim，无需修改您的 ~/.local/share 文件
     - Defaults: `true`
 
 - **持久化**
-  - _`persist_local_dir`_ — 用于存放工作区本地持久化数据的目录（相对于工作区根目录）。
+  - _`persist_local_dir`_ — 用于存放工作区本地持久化数据的目录(相对于工作区根目录).
     - Type: `string`
     - Env: `NVIM_PERSIST_LOCAL_DIR`
     - Defaults: `'.cache/nvim/'`
 
-  - _`persist_local_mode`_ — 将指定的持久化功能存储到当前工作区。支持：`session|undo|shada|swap|wb`。
+  - _`persist_local_mode`_ — 将指定的持久化功能存储到当前工作区. 支持: `session|undo|shada|swap|wb`.
     - Type: `string`
     - Env: `NVIM_PERSIST_LOCAL_MODE`
     - Defaults: `'none'`
 
-  - _`persist_mode`_ — 启用持久化功能。支持：`session|undo|shada|swap|wb`。
+  - _`persist_mode`_ — 启用持久化功能. 支持: `session|undo|shada|swap|wb`.
     - Type: `string`
     - Env: `NVIM_PERSIST_MODE`
     - Defaults: `'none'`
@@ -211,10 +211,10 @@ nvim # 在此配置下启动 Neovim，无需修改您的 ~/.local/share 文件
       - `warn`
       - `error`
 
-  - _`diagnose_mode`_ — 诊断显示级别，
-    选项为 `'inline'|'detailed'|'pretty'`，`inline` 表示使用虚拟文本显示诊断信息，
-    `detailed` 表示使用额外的虚拟行显示诊断信息，`pretty` 表示使用额外的插件
-    -- `tiny-inline-diagnostic` 用于显示诊断信息，默认为 `inline`
+  - _`diagnose_mode`_ — 诊断显示级别,
+    选项为 `'inline'|'detailed'|'pretty'`, `inline` 表示使用虚拟文本显示诊断信息,
+    `detailed` 表示使用额外的虚拟行显示诊断信息, `pretty` 表示使用额外的插件
+    -- `tiny-inline-diagnostic` 用于显示诊断信息, 默认为 `inline`
     - Type: `DiagnoseMode`
     - Env: `NVIM_DIAGNOSE_MODE`
     - Defaults: `'inline'`
@@ -223,7 +223,7 @@ nvim # 在此配置下启动 Neovim，无需修改您的 ~/.local/share 文件
       - `pretty`
       - `detailed`
 
-  - _`diagnose_with_fancy_underline`_ — 是否使用花哨的下划线，**需要终端和 tmux 支持**
+  - _`diagnose_with_fancy_underline`_ — 是否使用花哨的下划线, **需要终端和 tmux 支持**
     - Type: `boolean`
     - Env: `NVIM_DIAGNOSE_WITH_FANCY_UNDERLINE`
     - Defaults: `false`
@@ -267,14 +267,14 @@ nvim # 在此配置下启动 Neovim，无需修改您的 ~/.local/share 文件
 
 > [!NOTE]
 >
-> 环境变量仍然可用，且优先级高于 JSON 配置值。
+> 环境变量仍然可用, 且优先级高于 JSON 配置值.
 
 ## 工作区 patch
 
-工作区可以通过 `.nvim/` 或 `.vscode/nvim/` 扩展运行时。启用
-`allow_workspace_patch` 后，其中的 `plugin/`、`after/plugin/` 等运行时文件会按
-Neovim 的正常规则加载。工作区 patch 是可执行代码，请只在信任的工作区中启用。
-详见 [doc/arch/workspace.md](./doc/arch/workspace.md)。
+工作区可以通过 `.nvim/` 或 `.vscode/nvim/` 扩展运行时. 启用
+`allow_workspace_patch` 后, 其中的 `plugin/`, `after/plugin/` 等运行时文件会按
+Neovim 的正常规则加载. 工作区 patch 是可执行代码, 请只在信任的工作区中启用.
+详见 [doc/arch/workspace.md](./doc/arch/workspace.md).
 
 ## 许可证 [MIT](./LICENSE)
 
