@@ -8,7 +8,13 @@ local StatusCol = {
   event = 'UIEnter',
   opts = {
     bt_ignore = { 'nofile', 'terminal', 'help' },
-    ft_ignore = { 'NeogitStatus', 'help', 'scrollback' },
+    ft_ignore = {
+      'NeogitStatus',
+      'help',
+      'scrollback',
+      'shell-log',
+      'messages',
+    },
     segments = {
       {
         sign = {
