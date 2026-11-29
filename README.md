@@ -96,20 +96,21 @@ inherit the value resolved so far. Here're customizable items:
     - Defaults: `100000`
 
 - **Lang**
-  - _`lang_blacklist`_ — disabled lang configs, default none, split by ','
+  - _`lang_blacklist`_ — languages to remove from the whitelist candidate set, split by ','
     - Type: `string`
     - Env: `NVIM_LANG_BLACKLIST`
-    - Defaults: `'all'`
+    - Defaults: `''`
 
   - _`lang_levels`_ — lang feature config.
-    syntax: string `c:full;cpp:none;rust:lsp,+ts,-fmt` means enable full
+    syntax: string `c:full;cpp:none;rust:+lsp,+ts,-fmt` means enable full
     feature for c, disable all features for cpp, enable tree-sitter and lsp,
-    disable formatter for rust.
+    disable formatter for rust. `full` sets all features true, `none` sets all false,
+    `reset` clears overrides.
     - Type: `string`
     - Env: `NVIM_LANG_LEVELS`
     - Defaults: `''`
 
-  - _`lang_whitelist`_ — enabled lang configs, default all, split by ','
+  - _`lang_whitelist`_ — candidate languages to enable; empty means none, 'all' means every language; split by ','
     - Type: `string`
     - Env: `NVIM_LANG_WHITELIST`
     - Defaults: `''`

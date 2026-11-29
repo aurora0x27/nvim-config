@@ -19,7 +19,7 @@ return {
   enable_relative_lnum = false,
   enable_sticky_buffer = false,
   integrated_terminal_shell = 'zsh',
-  lang_blacklist = 'all',
+  lang_blacklist = '',
   lang_levels = '',
   lang_whitelist = '',
   persist_local_dir = '.cache/nvim/',

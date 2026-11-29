@@ -47,12 +47,13 @@
 ---@field enable_relative_lnum boolean use relative number
 ---@field enable_sticky_buffer boolean enable sticky buffer for each window
 ---@field integrated_terminal_shell string choose integrated terminal shell, default zsh
----@field lang_blacklist string disabled lang configs, default none, split by ','
+---@field lang_blacklist string languages to remove from the whitelist candidate set, split by ','
 ---@field lang_levels string lang feature config.
----       syntax: string `c:full;cpp:none;rust:lsp,+ts,-fmt` means enable full
+---       syntax: string `c:full;cpp:none;rust:+lsp,+ts,-fmt` means enable full
 ---       feature for c, disable all features for cpp, enable tree-sitter and lsp,
----       disable formatter for rust.
----@field lang_whitelist string enabled lang configs, default all, split by ','
+---       disable formatter for rust. `full` sets all features true, `none` sets all false,
+---       `reset` clears overrides.
+---@field lang_whitelist string candidate languages to enable; empty means none, 'all' means every language; split by ','
 ---@field persist_local_dir string Workspace-relative directory used to store local persistence data.
 ---@field persist_local_mode string Store selected persistence features in the current workspace. Supported items: `session|undo|shada|swap|wb`.
 ---@field persist_mode string Enable persistence features. Supported items: `session|undo|shada|swap|wb`.

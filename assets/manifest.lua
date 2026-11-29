@@ -173,21 +173,21 @@ local Decls = {
 
   lang_blacklist = {
     type = 'string',
-    default = 'all',
-    desc = [[disabled lang configs, default none, split by ',']],
+    default = '',
+    desc = [[languages to remove from the whitelist candidate set, split by ',']],
     category = 'lang',
     i18n = {
-      zh_CN = '禁用语言配置，默认禁用，以逗号分隔',
+      zh_CN = '从白名单候选集中排除的语言，以逗号分隔',
     },
   },
 
   lang_whitelist = {
     type = 'string',
     default = '',
-    desc = [[enabled lang configs, default all, split by ',']],
+    desc = [[candidate languages to enable; empty means none, 'all' means every language; split by ',']],
     category = 'lang',
     i18n = {
-      zh_CN = '启用语言配置，默认启用，以逗号分隔',
+      zh_CN = '候选语言列表，默认为空表示不启用任何语言，all 表示全部语言，以逗号分隔',
     },
   },
 
@@ -195,14 +195,16 @@ local Decls = {
     type = 'string',
     default = '',
     desc = [[lang feature config.
-    syntax: string `c:full;cpp:none;rust:lsp,+ts,-fmt` means enable full
+    syntax: string `c:full;cpp:none;rust:+lsp,+ts,-fmt` means enable full
     feature for c, disable all features for cpp, enable tree-sitter and lsp,
-    disable formatter for rust.]],
+    disable formatter for rust. `full` sets all features true, `none` sets all false,
+    `reset` clears overrides.]],
     category = 'lang',
     i18n = {
       zh_CN = [[语言特性配置
-      语法：字符串 `c:full;cpp:none;rust:lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
-      禁用 C++ 的所有功能，启用 tree-sitter 和 lsp，禁用 Rust 的格式化程序.]],
+      语法：字符串 `c:full;cpp:none;rust:none,+lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
+      禁用 C++ 的所有功能，启用 tree-sitter 和 lsp，禁用 Rust 的格式化程序. `full` 设置
+      所有的特性为 `true`, `none` 设置所有特性为 false, `reset` 复位当前覆盖.]],
     },
   },
 

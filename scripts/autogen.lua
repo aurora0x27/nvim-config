@@ -230,18 +230,21 @@ end
 ---@return table masked result
 local function parse_featstr(feat_s, defaults, on_error)
   local mask = {}
+  local keys = vim.tbl_keys(defaults)
   on_error = on_error or function(_) end
   for feat_item in string.gmatch(feat_s, '([^,]+)') do
     feat_item = vim.trim(feat_item)
     local first_char = feat_item:sub(1, 1)
     if feat_item == 'full' then
-      for k, v in pairs(defaults) do
-        mask[k] = v
+      for _, k in ipairs(keys) do
+        mask[k] = true
       end
     elseif feat_item == 'none' then
-      for k, v in pairs(defaults) do
-        mask[k] = not v
+      for _, k in ipairs(keys) do
+        mask[k] = false
       end
+    elseif feat_item == 'reset' then
+      mask = {}
     else
       local feat_name = (first_char == '+' or first_char == '-')
           and feat_item:sub(2)

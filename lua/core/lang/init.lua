@@ -224,6 +224,8 @@ local log = require 'utils.logger'.new(LOG_TITLE)
 local err = log.error
 local warn = log.warn
 
+local FeatStr = require 'utils.featstr'
+
 local Data = {
   ---@type table<string,LangFeatTbl>
   EnabledLangs = {},
@@ -331,13 +333,9 @@ local function parse_level(tbl, str)
     -- 2. split feat "ts,+lsp,-fmt" -> "ts", "+lsp", "-fmt"
     if lang and feats_str then
       lang = vim.trim(lang)
-      local mask = require 'utils.featstr'.parse(
-        feats_str,
-        LANG_FEAT_TBL_DEFAULT,
-        function(msg)
-          warn('[%s]: %s', lang, msg)
-        end
-      )
+      local mask = FeatStr.parse(feats_str, LANG_FEAT_TBL_DEFAULT, function(msg)
+        warn('[%s]: %s', lang, msg)
+      end)
       if lang == 'all' then
         for _, feat in pairs(tbl) do
           for k, v in pairs(mask) do
@@ -503,32 +501,23 @@ end
 
 local _initialized = false
 
----@param opt LangOpt
+---@param opt? LangOpt
 function M.setup(opt)
   if _initialized then
     log.error 'Should not initialize module twice'
     return
   end
+  opt = opt or {}
   local bl_s = opt.blacklist or ''
   local wl_s = opt.whitelist or ''
   local lvl_s = opt.levels or ''
   local all_lang_keys = vim.tbl_keys(CAPABILITY)
   local wl_set = parse_to_set(wl_s)
   local bl_set = parse_to_set(bl_s)
-  local has_whitelist = #wl_s > 0 and wl_s ~= 'all'
   for _, name in ipairs(all_lang_keys) do
-    local in_wl = wl_set[name]
+    local in_wl = wl_set['all'] or wl_set[name]
     local in_bl = bl_set['all'] or bl_set[name]
-    local is_enabled
-    if has_whitelist then
-      is_enabled = in_wl
-    else
-      is_enabled = not in_bl
-    end
-    if has_whitelist and in_wl and in_bl then
-      is_enabled = true
-    end
-    if is_enabled then
+    if in_wl and not in_bl then
       Data.EnabledLangs[name] = vim.deepcopy(LANG_FEAT_TBL_DEFAULT)
     end
   end
@@ -613,6 +602,95 @@ end
 ---@return {[1]: string, [2]: string}[]
 function M.get_treesitter_alias_list()
   return Data.TSAliasList
+end
+
+---@param s string
+---@return integer
+local function count_feat_items(s)
+  local n = 0
+  for _ in s:gmatch '[^,]+' do
+    n = n + 1
+  end
+  return n
+end
+
+---@param set table<string, any>
+---@return string[]
+local function sorted_keys(set)
+  local keys = vim.tbl_keys(set)
+  table.sort(keys)
+  return keys
+end
+
+---@param explicit_all? boolean
+---@return LangOpt
+function M.dump_opt(explicit_all)
+  local all_langs = sorted_keys(CAPABILITY)
+  local langs = sorted_keys(Data.EnabledLangs)
+  explicit_all = explicit_all == true
+
+  local whitelist = ''
+  local blacklist = ''
+
+  if #langs > 0 then
+    if #langs == #all_langs and not explicit_all then
+      whitelist = 'all'
+    else
+      whitelist = table.concat(langs, ',')
+    end
+  end
+
+  local mask_str = {}
+  local groups = {}
+
+  for _, lang in ipairs(langs) do
+    local s = FeatStr.dump(LANG_FEAT_TBL_DEFAULT, Data.EnabledLangs[lang])
+    mask_str[lang] = s
+
+    local group = groups[s]
+    if not group then
+      group = { count = 0, cost = count_feat_items(s) }
+      groups[s] = group
+    end
+    group.count = group.count + 1
+  end
+
+  local best_str
+  local best_save = 0
+
+  for s, group in pairs(groups) do
+    local save = (group.count - 1) * group.cost
+    if
+      save > 0
+      and (
+        save > best_save
+        or (save == best_save and (not best_str or s < best_str))
+      )
+    then
+      best_str = s
+      best_save = save
+    end
+  end
+
+  local parts = {}
+
+  if best_str then
+    parts[#parts + 1] = 'all:' .. best_str
+  end
+
+  for _, lang in ipairs(langs) do
+    local s = mask_str[lang]
+    if s ~= best_str then
+      parts[#parts + 1] = lang .. ':' .. s
+    end
+  end
+
+  ---@type LangOpt
+  return {
+    blacklist = blacklist,
+    whitelist = whitelist,
+    levels = table.concat(parts, ';'),
+  }
 end
 
 -- export as global

@@ -94,19 +94,20 @@ nvim # 在此配置下启动 Neovim，无需修改您的 ~/.local/share 文件
     - Defaults: `100000`
 
 - **语言模块**
-  - _`lang_blacklist`_ — 禁用语言配置，默认禁用，以逗号分隔
+  - _`lang_blacklist`_ — 从白名单候选集中排除的语言，以逗号分隔
     - Type: `string`
     - Env: `NVIM_LANG_BLACKLIST`
-    - Defaults: `'all'`
+    - Defaults: `''`
 
   - _`lang_levels`_ — 语言特性配置
-    语法：字符串 `c:full;cpp:none;rust:lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
-    禁用 C++ 的所有功能，启用 tree-sitter 和 lsp，禁用 Rust 的格式化程序.
+    语法：字符串 `c:full;cpp:none;rust:none,+lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
+    禁用 C++ 的所有功能，启用 tree-sitter 和 lsp，禁用 Rust 的格式化程序. `full` 设置
+    所有的特性为 `true`, `none` 设置所有特性为 false, `reset` 复位当前覆盖.
     - Type: `string`
     - Env: `NVIM_LANG_LEVELS`
     - Defaults: `''`
 
-  - _`lang_whitelist`_ — 启用语言配置，默认启用，以逗号分隔
+  - _`lang_whitelist`_ — 候选语言列表，默认为空表示不启用任何语言，all 表示全部语言，以逗号分隔
     - Type: `string`
     - Env: `NVIM_LANG_WHITELIST`
     - Defaults: `''`
