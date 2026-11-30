@@ -4,15 +4,15 @@
 --------------------------------------------------------------------------------
 
 ---@type table<number, {token:lsp.ProgressToken, msg:NvimMsgChunk[], done:boolean}[]>
-local progress = vim.defaulttable()
-local toast = require 'core.ui.toast'
+local Progress = vim.defaulttable()
+local Toast = require 'core.ui.toast'
 local LOG_TITLE = 'LSP Progress'
 local log = require 'utils.logger'.new(LOG_TITLE)
 
-local last_chunks_cache = {}
+local LastChunksCache = {}
 
----@type uv.uv_timer_t|nil
-local UpdateTimer = nil
+---@type table<integer, uv.uv_timer_t>
+local UpdateTimer = {}
 
 -- Spinner glyphs used while progress is active
 local spinner =
@@ -57,7 +57,7 @@ end
 ---@param client_id integer
 ---@return string
 local function get_icon(client_id)
-  if #progress[client_id] == 0 then
+  if #Progress[client_id] == 0 then
     return ' '
   end
   local idx = math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1
@@ -67,31 +67,35 @@ end
 ---@param client_id integer
 ---@param client_name string
 local function do_render(client_id, client_name)
-  local msg = last_chunks_cache[client_id]
+  local msg = LastChunksCache[client_id]
   if not msg or #msg == 0 then
     return
   end
 
-  local is_done = #progress[client_id] == 0
+  local is_done = #Progress[client_id] == 0
+
+  local timer = UpdateTimer[client_id]
 
   -- direct display, not using the bus at this moment
-  toast.notify(msg, {
+  Toast.notify(msg, {
     id = 'lsp_progress.' .. client_name,
     title = client_name,
     icon = get_icon(client_id),
     relayout = true,
   })
 
-  if is_done and UpdateTimer then
-    UpdateTimer:stop()
-    if not UpdateTimer:is_closing() then
-      UpdateTimer:close()
+  if is_done then
+    if timer then
+      timer:stop()
+      if not timer:is_closing() then
+        timer:close()
+      end
+      UpdateTimer[client_id] = nil
     end
-    UpdateTimer = nil
-    last_chunks_cache[client_id] = nil
-  elseif UpdateTimer then
-    UpdateTimer:stop()
-    UpdateTimer:start(
+    LastChunksCache[client_id] = nil
+  elseif timer then
+    timer:stop()
+    timer:start(
       100,
       0,
       vim.schedule_wrap(function()
@@ -115,7 +119,10 @@ local function on_progress(ev)
     return
   end
 
-  local p = progress[client.id]
+  local id = client.id
+  local name = client.name
+
+  local p = Progress[id]
   for i = 1, #p + 1 do
     if i == #p + 1 or p[i].token == ev.data.params.token then
       p[i] = {
@@ -128,7 +135,7 @@ local function on_progress(ev)
   end
 
   local msg = {} ---@type NvimMsgChunk[]
-  progress[client.id] = vim.tbl_filter(function(v)
+  Progress[id] = vim.tbl_filter(function(v)
     if #msg > 0 then
       table.insert(msg, require 'utils.render'.NEWLINE_CHUNK)
     end
@@ -139,18 +146,19 @@ local function on_progress(ev)
   if #msg == 0 then
     return
   end
-  last_chunks_cache[client.id] = msg
+  LastChunksCache[id] = msg
 
-  do_render(client.id, client.name)
+  do_render(id, name)
 
-  if #progress[client.id] > 0 then
-    if not UpdateTimer then
-      UpdateTimer = assert(vim.uv.new_timer())
-      UpdateTimer:start(
+  if #Progress[id] > 0 then
+    if not UpdateTimer[id] then
+      local timer = assert(vim.uv.new_timer())
+      UpdateTimer[id] = timer
+      timer:start(
         100,
         0,
         vim.schedule_wrap(function()
-          do_render(client.id, client.name)
+          do_render(id, name)
         end)
       )
     end
@@ -182,7 +190,14 @@ function M.setup()
   vim.api.nvim_create_autocmd('LspDetach', {
     group = AUG,
     callback = function(ev)
-      progress[ev.data.client_id] = nil
+      local id = ev.data.client_id
+      Progress[id] = nil
+      local timer = UpdateTimer[id]
+      if timer and not timer:is_closing() then
+        timer:close()
+        UpdateTimer[id] = nil
+      end
+      LastChunksCache[id] = nil
     end,
   })
   _initialized = true
