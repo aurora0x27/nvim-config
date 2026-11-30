@@ -20,8 +20,12 @@ function M.shorten_path(dir, lvl, sep)
   local total_parts = #parts
   if total_parts > (1 + lvl) then
     -- need compact
-    local is_tilde = string.sub(dir, 1, 1) == '~'
-    local prefix = is_tilde and '~' or ('/' .. parts[1])
+    local firstc = string.sub(dir, 1, 1)
+    local is_tilde = firstc == '~'
+    local is_absolute = firstc == '/'
+    local parts1 = parts[1]
+    local prefix = is_tilde and '~'
+      or (is_absolute and ('/' .. parts1) or parts1)
     local last_parts = { unpack(parts, total_parts - lvl + 1, total_parts) }
     return prefix .. '/' .. sep .. '/' .. table.concat(last_parts, '/')
   else
