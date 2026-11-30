@@ -5,6 +5,7 @@
 local M = {}
 local LOG_TITLE = 'Diagnostic'
 local log = require 'utils.logger'.new(LOG_TITLE)
+local AUG = vim.api.nvim_create_augroup('edit.diagnostic', { clear = true })
 
 local IconDiag = require 'assets.icons'.get('diagnostics', true)
 
@@ -40,6 +41,20 @@ end)()
 
 local get_mode = require 'core.diagnostic'.get_mode
 local DIAGNOSE_MODE = require 'core.diagnostic'.MODE
+local DiagnoseEnabled
+
+local VISUAL_MODES = {
+  v = true,
+  V = true,
+  ['\22'] = true, -- \22 == 0x16, visual block
+  s = true,
+  S = true,
+  ['\19'] = true, -- \19 == 0x13, select block
+}
+
+local function is_visual(mode)
+  return mode ~= nil and VISUAL_MODES[mode] == true
+end
 
 local _initialized = false
 
@@ -89,6 +104,25 @@ function M.setup()
     make_underline('DiagnosticUnderlineInfo', 'DiagnosticInfo')
     make_underline('DiagnosticUnderlineHint', 'DiagnosticHint')
   end
+
+  DiagnoseEnabled = vim.diagnostic.is_enabled()
+
+  vim.api.nvim_create_autocmd('ModeChanged', {
+    group = AUG,
+    callback = function()
+      local old_mode = vim.v.event['old_mode']
+      local new_mode = vim.v.event['new_mode']
+
+      if is_visual(new_mode) and not is_visual(old_mode) then
+        DiagnoseEnabled = vim.diagnostic.is_enabled()
+        vim.diagnostic.enable(false)
+      elseif is_visual(old_mode) and not is_visual(new_mode) then
+        if DiagnoseEnabled ~= nil then
+          vim.diagnostic.enable(DiagnoseEnabled)
+        end
+      end
+    end,
+  })
 
   -- Hover diagnostics
   vim.keymap.set(
