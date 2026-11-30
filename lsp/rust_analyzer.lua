@@ -3,7 +3,7 @@ local rust_analyzer = {
   filetypes = Lang.lsp_get_ft 'rust_analyzer',
   root_dir = require 'utils.fs'.cwd(),
   settings = {
-    ['rust_analyzer'] = {
+    ['rust-analyzer'] = {
       diagnostics = {
         enable = true,
         experimental = {
@@ -20,7 +20,7 @@ local rust_analyzer = {
           enable = true,
         },
       },
-      proMacro = {
+      procMacro = {
         enable = true,
       },
     },
