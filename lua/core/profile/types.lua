@@ -49,7 +49,7 @@
 ---@field integrated_terminal_shell string choose integrated terminal shell, default zsh
 ---@field lang_blacklist string languages to remove from the whitelist candidate set, split by ','
 ---@field lang_levels string lang feature config.
----       syntax: string `c:full;cpp:none;rust:+lsp,+ts,-fmt` means enable full
+---       syntax: string `c:full;cpp:none;rust:none,+lsp,+ts;` means enable full
 ---       feature for c, disable all features for cpp, enable tree-sitter and lsp,
 ---       disable formatter for rust. `full` sets all features true, `none` sets all false,
 ---       `reset` clears overrides.

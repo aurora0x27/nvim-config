@@ -100,7 +100,7 @@ nvim # 在此配置下启动 Neovim, 无需修改您的 ~/.local/share 文件
     - Defaults: `''`
 
   - _`lang_levels`_ — 语言特性配置
-    语法: 字符串 `c:full;cpp:none;rust:none,+lsp,+ts,-fmt` 表示启用 C 语言的全部功能,
+    语法: 字符串 `c:full;cpp:none;rust:none,+lsp,+ts;` 表示启用 C 语言的全部功能,
     禁用 C++ 的所有功能, 启用 tree-sitter 和 lsp, 禁用 Rust 的格式化程序. `full` 设置
     所有的特性为 `true`, `none` 设置所有特性为 false, `reset` 复位当前覆盖.
     - Type: `string`

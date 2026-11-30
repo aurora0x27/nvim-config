@@ -14,11 +14,11 @@
 --
 --      CAPABILITY
 --          |
---          | language capability declarations
+--          | whitelist / blacklist
 --          v
 --      EnabledLangs
 --          |
---          | apply whitelist / blacklist / feature masks
+--          | lang_levels feature masks
 --          v
 --      Runtime artifacts
 --
@@ -45,11 +45,8 @@
 --
 -- CAPABILITY is the source of truth.
 --
--- EnabledLangs represents user-selected language support after applying:
---
---      whitelist
---      blacklist
---      feature level masks
+-- EnabledLangs is the selected language domain. Its membership is decided by
+-- whitelist/blacklist; its feature tables are then updated by the levels masks.
 --
 -- Generated lists are runtime projections of EnabledLangs.
 --
@@ -80,44 +77,26 @@
 --
 -- Feature selection
 --
--- Language features can be controlled through LangOpt:
---
---   blacklist:
---       Disable selected languages.
+-- Language selection and feature selection are separate stages, both controlled
+-- through LangOpt:
 --
 --   whitelist:
---       Enable only selected languages.
+--       Candidate language set. Empty selects no language; `all` selects every
+--       capability; otherwise a comma-separated list.
+--
+--   blacklist:
+--       Languages removed from the candidate set. Applied after whitelist;
+--       `all` removes every language. A language present in both lists is
+--       disabled.
 --
 --   levels:
---       Apply per-language feature masks.
+--       Feature masks applied to the selected languages. `all:<mask>` applies
+--       to every selected language.
 --
 --
--- `levels` uses the following syntax:
+-- `levels` values use the FeatStr DSL. See `lua/utils/featstr.lua`.
 --
---      lang:feature,feature;lang:feature
---
--- Example:
---
---      c:full;cpp:none;rust:lsp,+ts,-fmt
---
--- Meaning:
---
---      c:
---          enable all features
---
---      cpp:
---          disable all features
---
---      rust:
---          enable LSP and Treesitter
---          disable formatter
---
--- Available feature names:
---
---      lsp
---      fmt
---      ts
---      plg
+-- Available features: `lsp`, `fmt`, `ts`, `plg`.
 --
 --
 -- Configuration priority
@@ -130,9 +109,15 @@
 --
 --      CAPABILITY
 --          +
---      whitelist / blacklist
+--      whitelist candidate set
+--          -
+--      blacklist exclusions
 --          +
 --      feature masks
+--
+-- Blacklist is applied last, so it wins conflicts. A language must be selected
+-- by whitelist and not excluded by blacklist before levels can affect it.
+-- Levels cannot add a language back into EnabledLangs.
 --
 -- Invalid references are reported through warnings and ignored where
 -- possible.
@@ -143,6 +128,11 @@
 -- This module intentionally does not own subsystem initialization.
 --
 -- Consumers should query generated data:
+--
+--      Language state:
+--          is_supported()
+--          get_enabled_langs()
+--          get_capabilities()
 --
 --      LSP module:
 --          get_lsp_enable_list()
@@ -159,10 +149,13 @@
 --      Plugin loader:
 --          get_lazy_enable_lists()
 --
+--      Profile export:
+--          dump_opt()
+--
 --
 -- Runtime behaviour
 --
--- setup() performs all resolution steps and generates immutable runtime data.
+-- setup() performs all resolution steps and produces resolved runtime data.
 --
 -- After initialization:
 --
@@ -170,7 +163,8 @@
 --      EnabledLangs
 --      generated lists
 --
--- should be treated as resolved runtime metadata.
+-- should be treated as read-only runtime metadata. The internal tables are not
+-- copied on every query for performance.
 --
 -- The module exposes query functions rather than allowing arbitrary mutation.
 --
@@ -182,7 +176,9 @@
 --
 -- Example:
 --
---      NVIM_LANG_LEVELS="rust:lsp,+ts,-fmt"
+--      NVIM_LANG_WHITELIST="all"
+--      NVIM_LANG_BLACKLIST="rust"
+--      NVIM_LANG_LEVELS="cpp:none;lua:full;markdown:none,+ts"
 --
 -- can be passed directly into the profile layer and resolved here.
 --
@@ -215,9 +211,9 @@ local M = {}
 ---@field plugins? string|string[]
 
 ---@class LangOpt
----@field blacklist string
----@field whitelist string
----@field levels string
+---@field blacklist string languages removed from the whitelist candidate set
+---@field whitelist string candidate languages; empty means none, `all` means every language
+---@field levels string per-language feature masks
 
 local LOG_TITLE = 'Lang'
 local log = require 'utils.logger'.new(LOG_TITLE)

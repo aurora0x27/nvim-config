@@ -102,7 +102,7 @@ inherit the value resolved so far. Here're customizable items:
     - Defaults: `''`
 
   - _`lang_levels`_ — lang feature config.
-    syntax: string `c:full;cpp:none;rust:+lsp,+ts,-fmt` means enable full
+    syntax: string `c:full;cpp:none;rust:none,+lsp,+ts;` means enable full
     feature for c, disable all features for cpp, enable tree-sitter and lsp,
     disable formatter for rust. `full` sets all features true, `none` sets all false,
     `reset` clears overrides.

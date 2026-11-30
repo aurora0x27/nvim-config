@@ -13,9 +13,9 @@
 ---         NAME        -- enable feature
 ---       | "+" NAME    -- explicitly enable feature
 ---       | "-" NAME    -- disable feature
----       | "full"      -- initialize with boolean true
----       | "none"      -- initialize with boolean false
----       | "reset"     -- clear current mask
+---       | "full"      -- set every feature true
+---       | "none"      -- set every feature false
+---       | "reset"     -- discard preceding items
 ---
 --- Example:
 ---
@@ -23,16 +23,17 @@
 ---     none,+lsp,+ts
 ---     full,-fmt,-plg
 ---
---- Result:
+--- `none,+lsp,+ts` produces:
 ---
----     parse() returns a feature mask:
+---     {
+---         lsp = true,
+---         fmt = false,
+---         ts = true,
+---         plg = false,
+---     }
 ---
----         {
----             lsp = true,
----             fmt = false,
----             ts = false,
----             plg = false,
----         }
+--- parse() returns a sparse patch: features not mentioned are absent and
+--- inherit the caller's base table.
 --------------------------------------------------------------------------------
 local M = {}
 
@@ -40,14 +41,14 @@ local M = {}
 
 --- Feat string parser
 ---
---- String: `+foo,-bar,baz` means enable foo,baz and disable bar
--- `full` sets every feature true, `none` sets every feature false,
--- `reset` discards the current patch.
+--- String: `+foo,-bar,baz` means enable foo,baz and disable bar.
+--- `full` sets every feature true, `none` sets every feature false,
+--- `reset` discards the current patch.
 ---
 ---@param feat_s string feat string
----@param defaults table<string, boolean> schema table
+---@param defaults table<string, boolean> schema table; its keys define valid names
 ---@param on_error? FeatstrOnErrorCb
----@return table masked result
+---@return table masked result sparse patch
 function M.parse(feat_s, defaults, on_error)
   local mask = {}
   local keys = vim.tbl_keys(defaults)
