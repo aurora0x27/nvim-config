@@ -6,7 +6,7 @@ local LOG_TITLE = 'Autocmd'
 local log = require 'utils.logger'.new(LOG_TITLE)
 
 local AUG = vim.api.nvim_create_augroup('UserCustomed', { clear = true })
-local CWD
+local CWD_SLASH = require 'utils.fs'.cwd() .. '/'
 local summary = require 'utils.strx'.summary
 local bind = require 'utils.fnx'.bind
 
@@ -46,10 +46,6 @@ function M.setup()
   vim.api.nvim_create_autocmd('BufReadPost', {
     group = AUG,
     callback = function(ev)
-      if not CWD then
-        CWD = require 'utils.fs'.cwd()
-      end
-
       local buf = ev.buf
       -- don't trigger warning on help.txt
       if vim.bo[buf].buftype == 'help' then
@@ -61,7 +57,7 @@ function M.setup()
         return
       end
 
-      if #path > 0 and not vim.startswith(path, CWD) then
+      if #path > 0 and not vim.startswith(path, CWD_SLASH) then
         vim.notify(
           '# Jump out of workspace\n*`'
             .. summary(path, 40, 20, 20)
