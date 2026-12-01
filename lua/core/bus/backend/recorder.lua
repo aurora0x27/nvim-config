@@ -312,16 +312,32 @@ function M.view_messages_buffer()
   vim.api.nvim_open_win(
     buf,
     true,
-    { split = 'below', height = 10, style = 'minimal' }
+    { split = 'below', win = -1, height = 10, style = 'minimal' }
   )
 end
 
+local SKIP = {
+  ['msg.show.empty'] = true,
+  ['msg.show.search_cmd'] = true,
+  ['msg.show.search_count'] = true,
+  ['msg.show.shell_cmd'] = true,
+  ['msg.show.shell_out'] = true,
+  ['msg.show.shell_err'] = true,
+  ['msg.show.shell_ret'] = true,
+  ['msg.show.completion'] = true,
+  ['msg.show.wildlist'] = true,
+}
+
+---@param msg Message
 local function handler(msg)
   if msg.tag == 'msg.history_show' then
     M.view_messages_buffer()
     return
   end
   if msg.meta.no_record then
+    return false
+  end
+  if SKIP[msg.tag] then
     return false
   end
   if #RecordedMessages >= Opt.max_msg_limit then
@@ -371,6 +387,7 @@ function M.setup(opts)
       'msg.show.wmsg',
       'msg.history_show',
     },
+    prefix = { 'msg.show.' },
   }, vim.log.levels.TRACE, handler)
   init_hl()
   vim.api.nvim_create_user_command('MessageClear', M.clear, {})
