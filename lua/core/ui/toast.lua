@@ -482,7 +482,7 @@ function M.notify(msg, opts)
 
     if mode == 'append' and entry.win:is_valid() then
       vim.list_extend(final_msg, entry.content)
-      table.insert(final_msg, Render.NEWLINE_CHUNK)
+      table.insert(final_msg, Render.NEWLINE_TUPLE)
       vim.list_extend(final_msg, msg)
     else
       final_msg = msg

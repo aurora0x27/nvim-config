@@ -97,6 +97,6 @@ function M.render_into(bufnr, ns, layout, base)
   end
 end
 
-M.NEWLINE_CHUNK = { 0, '\n', 0 }
+M.NEWLINE_TUPLE = { 0, '\n', 0 }
 
 return M

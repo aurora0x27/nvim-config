@@ -218,7 +218,7 @@ local function parse_msg(msg)
     table.insert(tuples, { 0, ' ', 0 })
   end
   local function append_empty_line()
-    table.insert(tuples, Render.NEWLINE_CHUNK)
+    table.insert(tuples, Render.NEWLINE_TUPLE)
   end
   local time = Clock.render(msg.timestamp, '%H:%M:%S')
   append_tuple(time, hl('MessagesBufferDateTime'))

@@ -137,7 +137,7 @@ local function on_progress(ev)
   local msg = {} ---@type NvimMsgChunk[]
   Progress[id] = vim.tbl_filter(function(v)
     if #msg > 0 then
-      table.insert(msg, require 'utils.render'.NEWLINE_CHUNK)
+      table.insert(msg, require 'utils.render'.NEWLINE_TUPLE)
     end
     vim.list_extend(msg, v.msg)
     return not v.done
