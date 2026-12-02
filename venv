@@ -180,13 +180,13 @@ say ""
 }
 
 # Banner -----------------------------------------------------------------------
-say " ${CYAN}${BOLD}[venv]${RESET}${DIM}·${RESET}Neovim debug sandbox"
+say "${CYAN}${BOLD}[venv]${RESET}${DIM}·${RESET}Neovim debug sandbox"
 say ""
-printf '  %b%-8s%b %s\n' "$DIM" "config" "$RESET" "$NVIM_CONFIG_DEV_CONFIG_ROOT"
-printf '  %b%-8s%b %s\n' "$DIM" "cache" "$RESET" "$NVIM_CONFIG_DEV_CACHE_ROOT"
-printf '  %b%-8s%b %s\n' "$DIM" "binary" "$RESET" "$NVIM_CONFIG_DEV_BINARY"
-printf '  %b%-8s%b %s\n' "$DIM" "shell" "$RESET" "$LAUNCH_SHELL"
-printf '  %b%-8s%b %s iterations (%s warmup)\n' "$DIM" "profile" \
+printf ' %b%-8s%b %s\n' "$DIM" "config" "$RESET" "$NVIM_CONFIG_DEV_CONFIG_ROOT"
+printf ' %b%-8s%b %s\n' "$DIM" "cache" "$RESET" "$NVIM_CONFIG_DEV_CACHE_ROOT"
+printf ' %b%-8s%b %s\n' "$DIM" "binary" "$RESET" "$NVIM_CONFIG_DEV_BINARY"
+printf ' %b%-8s%b %s\n' "$DIM" "shell" "$RESET" "$LAUNCH_SHELL"
+printf ' %b%-8s%b %s iterations (%s warmup)\n' "$DIM" "profile" \
 "$RESET" "$PROF_COUNT" "$PROF_WARMUP"
 say ""
 
@@ -194,7 +194,7 @@ if ! command -v vim-startuptime >/dev/null 2>&1; then
     warn "vim-startuptime not found in PATH; \`prof-startup\` will be unavailable"
 fi
 
-say "${CYAN}${BOLD} [Note]${RESET} Use \`nvim\` as usual \
+say "${CYAN}${BOLD}[Note]${RESET} Use \`nvim\` as usual \
 and enter \`exit\` to leave the debug shell."
 say ""
 
@@ -250,4 +250,4 @@ EOF
 fi
 
 say ""
-say " ${CYAN}${BOLD}[OK]${RESET} Leaving debug shell..."
+say "${CYAN}${BOLD}[OK]${RESET} Leaving debug shell..."
