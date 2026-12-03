@@ -151,6 +151,7 @@ local CodeCompletion = {
               zsh = { 'sh' },
               plaintex = { 'latex' },
               tex = { 'latex' },
+              cpp = { 'c' },
             },
           },
         },
