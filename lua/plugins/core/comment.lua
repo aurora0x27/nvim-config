@@ -30,12 +30,20 @@ local CommentRenderer = {
     for name, words in pairs(groups) do
       local hl = 'MiniHipatterns' .. name
       for _, word in ipairs(words) do
-        highlighters['tokens_' .. name .. '_' .. word .. 'upper'] = {
+        highlighters['tokens_' .. name .. '_' .. word .. '_upper'] = {
           pattern = '%f[%w]' .. word:upper() .. ':+',
           group = hl,
         }
-        highlighters['tokens_' .. name .. '_' .. word .. 'lower'] = {
+        highlighters['tokens_' .. name .. '_' .. word .. '_lower'] = {
           pattern = '%f[%w]' .. word:lower() .. ':+',
+          group = hl,
+        }
+        highlighters['tokens_' .. name .. '_' .. word .. '_upper_paren'] = {
+          pattern = '%f[%w]' .. word:upper() .. '%([^)]*%):+',
+          group = hl,
+        }
+        highlighters['tokens_' .. name .. '_' .. word .. '_lower_paren'] = {
+          pattern = '%f[%w]' .. word:lower() .. '%([^)]*%):+',
           group = hl,
         }
       end
