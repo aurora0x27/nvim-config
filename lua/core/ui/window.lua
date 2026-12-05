@@ -102,12 +102,12 @@ function Win:_build_config()
     noautocmd = self.opts.noautocmd or false,
   }
 
-  if self.opts.title and vim.fn.has('nvim-0.9') == 1 then
+  if self.opts.title then
     cfg.title = self.opts.title
     cfg.title_pos = self.opts.title_pos or 'center'
   end
 
-  if self.opts.footer and vim.fn.has('nvim-0.10') == 1 then
+  if self.opts.footer then
     cfg.footer = self.opts.footer
     cfg.footer_pos = self.opts.footer_pos or 'center'
   end
@@ -286,7 +286,7 @@ end
 ---@param title string|table
 function Win:set_title(title)
   self.opts.title = title
-  if self:is_valid() and vim.fn.has('nvim-0.9') == 1 then
+  if self:is_valid() then
     vim.api.nvim_win_set_config(self.win, {
       title = title,
       title_pos = self.opts.title_pos or 'center',
@@ -298,7 +298,7 @@ end
 ---@param footer string|table
 function Win:set_footer(footer)
   self.opts.footer = footer
-  if self:is_valid() and vim.fn.has('nvim-0.10') == 1 then
+  if self:is_valid() then
     vim.api.nvim_win_set_config(self.win, {
       footer = footer,
       footer_pos = self.opts.footer_pos or 'center',
