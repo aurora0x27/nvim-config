@@ -160,6 +160,11 @@ function M.setup()
     desc = '[P]aste before (sys clipboard)',
   })
 
+  -- HACK: A single `'` often appears in languages such as rust and scheme.
+  -- So we add a keymap to insert single `'` instead of refactor the
+  -- `edit.pairs` module
+  map({ 'i', 'c' }, "<c-'>", "'", { silent = true, noremap = true })
+
   _initialized = true
 end
 
