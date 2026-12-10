@@ -23,7 +23,9 @@ local function register_autocmd()
     group = AUG,
     callback = function()
       fcitx5_state = get_fcitx5_state()
-      vim.fn.system 'fcitx5-remote -c'
+      if fcitx5_state == 2 then
+        vim.fn.system 'fcitx5-remote -c'
+      end
     end,
   })
 
