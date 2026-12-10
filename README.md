@@ -16,6 +16,10 @@
   </a>
 </p>
 
+> [!WARNING]
+>
+> This is a branch that won't merge back to `main`, it will be deprecated soon.
+
 ## Why this is different
 
 Most configs are a list of plugins plus options. This one is **tuned around a workflow**:
