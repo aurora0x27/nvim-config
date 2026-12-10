@@ -18,6 +18,8 @@ local AUG =
 local BuflistCache = {}
 ---@type boolean
 local Dirty = true
+---@type boolean
+local ScheduledRedraw = false
 
 local function ensure_cache()
   if Dirty then
@@ -30,19 +32,29 @@ local function ensure_cache()
   return BuflistCache
 end
 
-local function expire()
+local function scheduled_redraw_fn()
+  ScheduledRedraw = false
+  vim.cmd [[redrawtabline]]
+end
+
+local function expire_and_schedule_redraw()
   Dirty = true
+  if ScheduledRedraw then
+    return
+  end
+  ScheduledRedraw = true
+  vim.schedule(scheduled_redraw_fn)
 end
 
 vim.api.nvim_create_autocmd({ 'BufAdd', 'BufDelete' }, {
   group = AUG,
-  callback = expire,
+  callback = expire_and_schedule_redraw,
 })
 
 vim.api.nvim_create_autocmd('OptionSet', {
   group = AUG,
   pattern = 'buflisted',
-  callback = expire,
+  callback = expire_and_schedule_redraw,
 })
 
 ---@type HeirlineComponent
