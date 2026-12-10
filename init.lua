@@ -17,7 +17,7 @@ if vim.g.vscode then
   return
 end
 
-if vim.fn.has('nvim-0.12') == 0 then
+if vim.fn.has('nvim-0.13') == 0 then
   vim.notify('This configuration requires Neovim >= 0.12', vim.log.levels.ERROR)
   return
 end

@@ -40,7 +40,7 @@ end
 ---@param bufnr integer
 ---@param on_contexts fun(contexts: table[], epoch: integer)
 local function query_contexts(client, bufnr, on_contexts)
-  local uri = vim.uri_from_bufnr(bufnr)
+  local uri = vim.uri.from_bufnr(bufnr)
   local contexts, epoch = {}, nil
   local function fetch()
     request(
@@ -73,7 +73,7 @@ local function show_context(client, bufnr)
     client,
     bufnr,
     'clice/currentContext',
-    { uri = vim.uri_from_bufnr(bufnr) },
+    { uri = vim.uri.from_bufnr(bufnr) },
     function(current)
       local context = current.context
       if context == nil or context == vim.NIL then
@@ -98,7 +98,7 @@ local function reset_context(client, bufnr)
     client,
     bufnr,
     'clice/resetContext',
-    { uri = vim.uri_from_bufnr(bufnr) },
+    { uri = vim.uri.from_bufnr(bufnr) },
     function() end
   )
 end
@@ -106,7 +106,7 @@ end
 ---@param client vim.lsp.Client
 ---@param bufnr integer
 local function switch_context(client, bufnr)
-  local uri = vim.uri_from_bufnr(bufnr)
+  local uri = vim.uri.from_bufnr(bufnr)
   query_contexts(client, bufnr, function(contexts, epoch)
     request(
       client,
@@ -172,7 +172,7 @@ end
 ---@param client vim.lsp.Client
 ---@param bufnr integer
 local function switch_configuration(client, bufnr)
-  local uri = vim.uri_from_bufnr(bufnr)
+  local uri = vim.uri.from_bufnr(bufnr)
   request(
     client,
     bufnr,
@@ -229,10 +229,10 @@ local function switch_source_header(client, bufnr)
     client,
     bufnr,
     'clice/counterparts',
-    { uri = vim.uri_from_bufnr(bufnr) },
+    { uri = vim.uri.from_bufnr(bufnr) },
     function(result)
       local function open(uri)
-        vim.cmd.edit(vim.fn.fnameescape(vim.uri_to_fname(uri)))
+        vim.cmd.edit(vim.fn.fnameescape(vim.uri.to_fname(uri)))
       end
       if result.preferred and result.preferred ~= vim.NIL then
         return open(result.preferred)
@@ -243,7 +243,7 @@ local function switch_source_header(client, bufnr)
         prompt = 'File to open',
         format_item = function(candidate)
           local name =
-            vim.fn.fnamemodify(vim.uri_to_fname(candidate.uri), ':~:.')
+            vim.fn.fnamemodify(vim.uri.to_fname(candidate.uri), ':~:.')
           return ('%s  (%s)'):format(
             name,
             table.concat(candidate.reasons, ', ')

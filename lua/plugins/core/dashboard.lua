@@ -69,7 +69,7 @@ local Dashboard = {
         hl_shortcut = 'AlphaShortcut',
       }
       if nil ~= keybind then
-        keybind_opts = vim.F.if_nil(
+        keybind_opts = vim.nonnil(
           keybind_opts,
           { noremap = true, silent = true, nowait = true }
         )
